@@ -1,0 +1,30 @@
+{
+ "404.html": {
+  "date": "2026-11-28",
+  "sig": "f8281a9b65de7151f3222bcf3794edad4a07c6ed"
+ },
+ "apply.html": {
+  "date": "2026-11-28",
+  "sig": "0ea32c453039ddb311fcbc87d60f3f3eddf83313"
+ },
+ "digital-marketing.html": {
+  "date": "2026-11-28",
+  "sig": "a124246bd29141bda3e7288555726347e654bed8"
+ },
+ "hire.html": {
+  "date": "2026-11-28",
+  "sig": "e188a5452e2735c0ce3d9df7e614c44f78339348"
+ },
+ "index.html": {
+  "date": "2026-11-28",
+  "sig": "3fd13667526a0826b28875599b354a0e8994b24d"
+ },
+ "kids.html": {
+  "date": "2026-11-28",
+  "sig": "cc2af190e8bd479a820096cfa762bbadfad13640"
+ },
+ "software-engineering.html": {
+  "date": "2026-11-28",
+  "sig": "c5e795fc15d7b25262fb91742ed96ab97655fcab"
+ }
+}

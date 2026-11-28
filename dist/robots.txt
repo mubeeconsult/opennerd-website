@@ -1,0 +1,3 @@
+# Pre-launch: blocking all crawlers. Set "launch": true in site.config.json when ready.
+User-agent: *
+Disallow: /

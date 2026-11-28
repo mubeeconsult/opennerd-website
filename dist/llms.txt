@@ -1,0 +1,17 @@
+# OpenNerd
+
+> OpenNerd (OpenNerd Tech Academy) is a Ghana-based tech academy. It teaches beginner-friendly software engineering and digital marketing programmes live online, plus online coding classes for kids aged 8 to 16, with up to 90% of tuition covered on the career programmes. Fees are in Ghana cedis (GHS).
+
+## Programmes
+- [Software Engineering (Full-Stack Developer)](https://www.example.com/software-engineering.html): 24-hour intensive full-stack developer bootcamp: HTML, CSS, JavaScript, React, Node, Express and PostgreSQL, ending in a deployed capstone. 80% fees covered.
+- [Digital Marketing & Creative (24-Hour Sprint)](https://www.example.com/digital-marketing.html): Go from zero to a live ad campaign in 24 hours. Learn Canva design, CapCut video editing and Meta ads in an intensive online sprint. 80% fees covered.
+- [OpenNerd Coding - Kids](https://www.example.com/kids.html): Project-based online coding, AI and leadership classes for kids aged 8–16 in Ghana, held on Saturdays. Coming soon. Register for a course.
+
+## For employers
+- [Hire a graduate](https://www.example.com/hire.html): Hire job-ready developers and digital marketers at no cost to you. Tell us the role and we will shortlist matched graduates, or attend Demo Day.
+
+## Contact
+- Email: admissions@opennerd.org
+- Phone: +233 244 152 039 / +233 240 856 309
+- WhatsApp: https://wa.me/233244152039
+- Apply: https://www.example.com/apply.html

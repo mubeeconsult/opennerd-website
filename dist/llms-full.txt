@@ -1,0 +1,88 @@
+# OpenNerd
+
+> OpenNerd (OpenNerd Tech Academy) is a Ghana-based tech academy. It teaches beginner-friendly software engineering and digital marketing programmes live online, plus online coding classes for kids aged 8 to 16, with up to 90% of tuition covered on the career programmes. Fees are in Ghana cedis (GHS).
+
+## Programmes
+- [Software Engineering (Full-Stack Developer)](https://www.example.com/software-engineering.html): 24-hour intensive full-stack developer bootcamp: HTML, CSS, JavaScript, React, Node, Express and PostgreSQL, ending in a deployed capstone. 80% fees covered.
+- [Digital Marketing & Creative (24-Hour Sprint)](https://www.example.com/digital-marketing.html): Go from zero to a live ad campaign in 24 hours. Learn Canva design, CapCut video editing and Meta ads in an intensive online sprint. 80% fees covered.
+- [OpenNerd Coding - Kids](https://www.example.com/kids.html): Project-based online coding, AI and leadership classes for kids aged 8–16 in Ghana, held on Saturdays. Coming soon. Register for a course.
+
+## For employers
+- [Hire a graduate](https://www.example.com/hire.html): Hire job-ready developers and digital marketers at no cost to you. Tell us the role and we will shortlist matched graduates, or attend Demo Day.
+
+## Contact
+- Email: admissions@opennerd.org
+- Phone: +233 244 152 039 / +233 240 856 309
+- WhatsApp: https://wa.me/233244152039
+- Apply: https://www.example.com/apply.html
+
+## Frequently asked questions
+
+### Do I need any tech background to join?
+No. You don't need a degree, a computer science certificate, or previous tech experience. You need computer literacy, teachability, and willingness to put in the work, and to pass our intake assessment.
+
+### How long are the programmes?
+Both career programmes, Software Engineering (Full-Stack Developer) and Digital Marketing & Creative, are 24 hours of live, hands-on training. OpenNerd Coding - Kids runs as a 1–2 year programme on Saturdays.
+
+### Can I join while working or still in school?
+Yes, that's exactly what our weekend classes are for. Live classes run Saturday and Sunday from 7pm to 10pm GMT, so you can train without leaving your current job or studies.
+
+### Can I join from anywhere?
+Yes. Every class is live and interactive online, so you can join from anywhere. Students join from across Ghana, Nigeria, Cameroon, Liberia, Gambia and across the world, and every session is recorded in case you miss one.
+
+### What if I miss a class?
+If your light goes off or your network drops, you don't fall behind. Every live session is recorded and shared with the class.
+
+### Does OpenNerd provide laptops?
+Not currently. You'll need your own laptop for training.
+
+## Software Engineering (Full-Stack Developer): questions and answers
+
+### What is the OpenNerd Software Engineering (Full-Stack Developer) programme?
+It is a 24-hour, project-based online bootcamp taught live. Across 8 modules in 4 phases you learn HTML, CSS, JavaScript, React, Node.js, Express and PostgreSQL, and finish with a tested, deployed full-stack capstone project.
+
+### Do I need experience to join the full-stack developer course?
+No. The programme is built for complete beginners. You need computer literacy, willingness to learn, and a pass in the short intake assessment.
+
+### When are the classes and how long is the programme?
+The programme is 24 content hours. Live classes run online on Saturdays and Sundays from 7pm to 10pm GMT, so you can train while working or studying. Every session is recorded.
+
+### How much does the Software Engineering programme cost?
+80% of tuition fees are covered. Fees are in Ghana cedis (GHS) and you can pay upfront or on a payment plan. Register for a course and our admissions team will confirm the amount and the next cohort date.
+
+### What will I be able to do after the programme?
+You will be able to build responsive interfaces with React, create REST APIs with Node.js and Express, design PostgreSQL databases, add secure sign-in with JWT, write automated tests, and deploy a full-stack application.
+
+## Digital Marketing & Creative (24-Hour Sprint): questions and answers
+
+### What is the OpenNerd Digital Marketing & Creative programme?
+It is a 24-hour online sprint in four phases where you learn graphic design in Canva, short-form video editing in CapCut, AI-assisted content creation and Meta (Instagram and Facebook) ad campaigns, and finish with a live campaign and a starter portfolio.
+
+### Do I need a marketing or design background?
+No. The programme is open to complete beginners, freelancers, small business owners and developers who want to market their own products.
+
+### How long is the programme and when are the classes?
+The programme is 24 hours, taught live online. Weekend classes run on Saturdays and Sundays from 7pm to 10pm GMT, and every session is recorded.
+
+### How much does the Digital Marketing programme cost?
+80% of tuition fees are covered. Fees are in Ghana cedis (GHS) with upfront and payment-plan options. Register for a course and our admissions team will confirm the amount and the next cohort date.
+
+### What will I have at the end of the programme?
+You will have a brand kit, social media designs, short promotional videos, a launched ad campaign and a starter portfolio you can show to freelance clients or employers.
+
+## OpenNerd Coding - Kids: questions and answers
+
+### What is OpenNerd Coding - Kids?
+It is a live online coding programme for children aged 8 to 16. Every Saturday, kids learn to code, explore AI safely, create and design, and present their projects to the class.
+
+### What ages is the kids coding programme for?
+It is for children and teenagers aged 8 to 16. No previous coding experience is needed, only curiosity and a device to join the live class.
+
+### When are the kids classes?
+Classes are live online every Saturday from 12noon to 3pm GMT. The programme is a 1 to 2 year pathway.
+
+### How much does OpenNerd Coding - Kids cost?
+The annual subscription is GHS 7,000 per year, charged in Ghana cedis.
+
+### When does OpenNerd Coding - Kids start?
+Admissions are opening soon. Register your interest and our admissions team will contact you when classes open.

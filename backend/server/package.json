@@ -1,0 +1,15 @@
+{
+  "name": "opennerd-enquiries",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Receives apply-form enquiries, stores them, and serves the OpenNerd website. No dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

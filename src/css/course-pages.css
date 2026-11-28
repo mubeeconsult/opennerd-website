@@ -1,0 +1,98 @@
+/* ---------- Course pages (appended by tools/seo.py) ---------- */
+.cp-pill { display: inline-block; background: var(--acc-soft); color: var(--acc-ink); font-size: .72rem;text-transform: uppercase; padding: 7px 14px; border-radius: 999px; margin-bottom: 16px; line-height: 1.5; }
+.cp-hero { background: var(--alt); border-bottom: 1px solid var(--line); padding: 56px 0 40px; }
+.cp-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.cp-hero h1 { margin-bottom: 18px; }
+.cp-lede { color: var(--sub); font-size: 1.05rem; max-width: 580px; margin-bottom: 28px; }
+.cp-img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-hover); }
+.cp-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.cp-fact { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; box-shadow: var(--shadow); }
+.cp-fact small { display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); font-weight: 700; }
+.cp-fact b { display: block; margin-top: 8px; font-size: .95rem;}
+section.cp-sec { padding: 64px 0; }
+.cp-center { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+.cp-center h2 { margin: 6px 0 12px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.cp-center p { color: var(--sub); }
+.cp-phases { max-width: 1140px; }
+.cp-phase { display: grid; grid-template-columns: auto 1fr; gap: 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; align-items: start; }
+.cp-badge { min-width: 48px; height: 42px; padding: 0 10px;background: var(--acc); color: var(--acc-fg); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .8rem; white-space: nowrap; }
+.cp-eyebrow { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); font-weight: 700; }
+.cp-phase h3 { font-size: 1.15rem; margin: 2px 0 6px; }
+.cp-phase p { font-size: .9rem; color: var(--sub); }
+.cp-tablecard { background: #fff; border-radius: 16px; box-shadow: var(--shadow); overflow-x: auto; }
+.cp-tablecard table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.cp-tablecard th { text-align: left; font-size: .8rem; padding: 16px 20px;}
+.cp-tablecard td { font-size: .88rem; padding: 16px 20px; border-top: 1px solid var(--line); }
+.cp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.cp-two h3 { font-size: 1.45rem; margin-bottom: 20px; }
+.cp-list { list-style: none; margin-bottom: 24px; }
+.cp-list li { display: flex; gap: 12px; align-items: flex-start; font-size: .9rem; color: var(--sub); margin-bottom: 12px; }
+.cp-ck { flex: none; width: 20px; height: 20px; border-radius: 50%;font-style: normal; font-size: .7rem; display: grid; place-items: center; margin-top: 1px; }
+.cp-two .hero-ctas { margin-top: 8px; }
+/* Kids */
+.cp-person {padding: 28px; color: #fff;box-shadow: var(--shadow-hover); }
+.cp-person h2 { color: #fff;}
+.cp-ps { color: var(--on-dark); font-weight: 600; font-size: .9rem; padding-bottom: 14px; border-bottom: 1px solid #e55f0066; margin-bottom: 6px; }
+.cp-person ul { list-style: none; }
+.cp-person li { display: flex; gap: 12px; align-items: center;border-bottom: 1px solid #ffffff1f;}
+.cp-ti { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #e55f0099; color: var(--on-dark); display: grid; place-items: center; }
+.cp-ti svg { width: 16px; height: 16px; }
+.cp-person li small { display: block; color: var(--on-dark); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; }
+.cp-q { display: flex; gap: 10px; font-size: .82rem; border-top: 1px solid #ffffff1f; padding-top: 14px; }
+.cp-q i { color: var(--on-dark); font-size: 1.6rem; line-height: 1; }
+.cp-q b { display: block;}
+.cp-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--acc-soft); color: var(--acc-ink); margin-bottom: 18px; }
+.cp .faq-wrap { max-width: 720px; margin: 0 auto; }
+@media (max-width: 920px) {
+  .cp-hero-grid, .cp-two { grid-template-columns: 1fr; gap: 32px; }
+  .cp-facts { grid-template-columns: 1fr 1fr; }
+  section.cp-sec { padding: 48px 0; }
+}
+@media (max-width: 520px) {
+  .cp-facts { grid-template-columns: 1fr; }
+  }
+/* --- measured fixes from the side-by-side check --- */
+.cp-person .cp-ps { color: var(--on-dark); }
+.cp-person li { padding: 7px 0; font-size: .82rem; }
+.cp-q i { font-style: normal; font-weight: 800; }
+.cp-q b { color: var(--on-dark); }
+/* --- spacing pass (matched to reference section heights) --- */
+/* HTML width/height attributes reserve space; height:auto keeps the true aspect ratio */
+.cp-img { height: auto; }
+
+/* phase cards with bullet lists */
+.cp-phase .cp-list { margin: 8px 0 0; }
+.cp-phase .cp-list li { margin-bottom: 8px; }
+.cp-phase .cp-list li:last-child { margin-bottom: 0; }
+.cp-phase .cp-list li b { color: var(--ink, #141b34); }
+
+/* ---- Kids page: pillars, steps, band, illustrative journey card ---- */
+.nw { white-space: nowrap; }
+.cp-ill { display: inline-block; background: var(--orange); color: #fff; font-weight: 800; font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px; }
+.cp-person h2 { font-size: 1.6rem; }
+.cp-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.cp-pillar { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px 24px; box-shadow: var(--shadow); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.cp-pillar::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--ink); transition: background .2s; }
+.cp-pillar:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.cp-pillar:hover::before { background: var(--orange); }
+.cp-pillar .cp-ico { background: var(--ink); color: var(--on-dark, #FF9A5C); width: 48px; height: 48px; border-radius: 14px; margin-bottom: 16px; }
+.cp-pillar small { position: absolute; right: 18px; top: 18px; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #A93A02; background: var(--orange-soft); padding: 3px 10px; border-radius: 999px; }
+.cp-pillar h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.cp-pillar p { font-size: .88rem; color: var(--sub); }
+.cp-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; max-width: 1000px; margin: 0 auto; counter-reset: s; }
+.cp-steps::before { content: ""; position: absolute; top: 26px; left: 16%; right: 16%; border-top: 2px dashed var(--edge); }
+.cp-steps li { position: relative; text-align: center; padding: 0 8px; }
+.cp-stepn { position: relative; display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 18px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; box-shadow: 0 0 0 6px var(--alt); }
+.cp-steps li:nth-child(3) .cp-stepn { background: var(--orange); }
+.cp-steps h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.cp-steps p { font-size: .9rem; color: var(--sub); max-width: 290px; margin: 0 auto; }
+.cp-band { background: var(--ink); color: #fff; border-radius: 26px; padding: 52px 32px; text-align: center; box-shadow: var(--shadow-hover); }
+.cp-band .cp-pill { background: #ffffff1f; color: var(--on-dark, #FF9A5C); }
+.cp-band h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 10px; }
+.cp-band p { color: #ffffffcc; max-width: 560px; margin: 0 auto 26px; }
+.cp-band .hero-ctas { justify-content: center; }
+.cp-band .btn-primary { background: var(--orange); box-shadow: none; }
+.cp-band .btn-outline { background: transparent; color: #fff; border-color: #ffffff66; }
+@media (max-width: 1000px) { .cp-pillars { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .cp-steps { grid-template-columns: 1fr; gap: 34px; } .cp-steps::before { display: none; } }
+@media (max-width: 520px) { .cp-pillars { grid-template-columns: 1fr; } .cp-band { padding: 40px 20px; } }

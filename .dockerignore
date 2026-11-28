@@ -1,0 +1,8 @@
+.git
+src
+docs
+tools
+node_modules
+backend/server/data
+backend/server/server.test.js
+*.zip

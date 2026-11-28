@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply to OpenNerd</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="apply">
+<header class="apply-top"><a href="index.html"><img src="assets/logo.png" alt="OpenNerd"></a></header>
+<main class="apply-main">
+  <h1>Apply to OpenNerd</h1>
+  <p class="sub">Tell us how to reach you and we'll follow up.</p>
+  <div class="apply-card">
+    <form id="apply-form" novalidate>
+      <div class="row">
+        <div class="field"><label for="first" class="req">First Name</label><input id="first" required name="first" type="text" placeholder="Kofi" autocomplete="given-name"><div class="err" aria-live="polite"></div></div>
+        <div class="field"><label for="last" class="req">Last Name</label><input id="last" required name="last" type="text" placeholder="Mensah" autocomplete="family-name"><div class="err" aria-live="polite"></div></div>
+      </div>
+      <div class="field"><label for="email" class="req">Email</label><input id="email" required name="email" type="email" placeholder="kofi@example.com" autocomplete="email"><div class="err" aria-live="polite"></div></div>
+      <div class="field"><label for="phone" class="req">Phone Number</label>
+        <div class="phone">
+          <select class="cc" name="cc" aria-label="Country code">
+            <option value="+233">GH +233</option><option value="+234">NG +234</option><option value="+237">CM +237</option>
+            <option value="+231">LR +231</option><option value="+220">GM +220</option><option value="+254">KE +254</option>
+            <option value="+44">GB +44</option><option value="+1">US +1</option><option value="+49">DE +49</option>
+          </select>
+          <input id="phone" name="phone" required type="text" placeholder="XXXXXXXXX" autocomplete="tel-national" inputmode="tel">
+        </div><div class="err" aria-live="polite"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="wa-same" name="wa_same" checked> WhatsApp number is the same</label>
+      <div class="field" id="wa-field" hidden><label for="wa" class="req">WhatsApp Number</label><input id="wa" name="whatsapp" aria-required="true" type="tel" placeholder="XXXXXXXXX"><div class="err" aria-live="polite"></div></div>
+      <div class="field gap-lg"><label for="programme" class="req">Programme of interest</label>
+        <select id="programme" name="programme" class="prog" required>
+          <option value="">Select a programme</option>
+          <option>Software Engineering (Full-Stack Developer)</option>
+          <option>Digital Marketing &amp; Creative (24-Hour Sprint)</option>
+          <option>OpenNerd Coding - Kids</option>
+        </select><div class="err" aria-live="polite"></div>
+      </div>
+      <div class="field"><label for="source">How did you hear about us?</label><input id="source" name="source" type="text" placeholder="e.g. facebook, a friend"></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="submit" type="submit">Submit inquiry</button>
+      <p class="form-err" id="form-err" role="alert" hidden></p>
+    </form>
+  </div>
+  <section class="apply-success" id="apply-success" tabindex="-1" aria-live="polite" hidden>
+    <div class="ok-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.4 2.6 2.6L16 9.6"/></svg></div>
+    <h2 id="ok-title">Thanks, we've got it</h2>
+    <p id="ok-msg">Our admissions team will reach out shortly on the number you provided.</p>
+    <button class="btn btn-outline" id="ok-again" type="button">Submit another inquiry</button>
+  </section>
+</main>
+<footer class="apply-foot">Powered by OpenNerd</footer>
+<script src="apply.js"></script>
+</body>
+</html>

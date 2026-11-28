@@ -1,0 +1,40 @@
+{
+  "_README": "Edit this file, then run: python3 tools/seo.py   (needs: pip install beautifulsoup4 pillow rcssmin rjsmin). Phone, email and registerUrl are OpenNerd's. Fill in \"social\" with your profile URLs (the logos on the site link to them). Before launch, also replace the remaining reference-company copy in src/pages/ and tools/course_pages.py, then set stillTemplate to false and launch to true.",
+  "launch": false,
+  "stillTemplate": true,
+  "url": "https://www.example.com",
+  "name": "OpenNerd",
+  "brand": "OpenNerd",
+  "alternateName": [
+    "OpenNerd Tech Academy"
+  ],
+  "phone": "+233244152039",
+  "phone2": "+233240856309",
+  "phoneDisplay": "+233 244 152 039 / +233 240 856 309",
+  "whatsapp": "233244152039",
+  "email": "admissions@opennerd.org",
+  "address": null,
+  "addressDisplay": "",
+  "geo": null,
+  "openingHours": [],
+  "foundingYear": "",
+  "areaServed": [
+    "Ghana"
+  ],
+  "sameAs": [],
+  "analytics": {
+    "ga4": ""
+  },
+  "registerUrl": "apply.html",
+  "submitUrl": "/api/enquiries",
+  "social": {
+    "linkedin": "",
+    "instagram": "",
+    "facebook": "",
+    "x": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "blogUrl": "",
+  "aiTraining": "allow"
+}
