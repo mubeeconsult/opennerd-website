@@ -8,22 +8,22 @@
   </title>
   <meta content="Tell us how to reach you and we will follow up about your programme." name="description">
   <meta content="noindex,nofollow" name="robots">
-  <link href="https://www.example.com/apply.html" rel="canonical">
+  <link href="https://www.opennerd.org/apply.html" rel="canonical">
   <meta content="#1A2E47" name="theme-color">
   <meta content="website" property="og:type">
   <meta content="OpenNerd" property="og:site_name">
   <meta content="en_GH" property="og:locale">
   <meta content="Apply | OpenNerd" property="og:title">
   <meta content="Tell us how to reach you and we will follow up about your programme." property="og:description">
-  <meta content="https://www.example.com/apply.html" property="og:url">
-  <meta content="https://www.example.com/assets/og-image.jpg" property="og:image">
+  <meta content="https://www.opennerd.org/apply.html" property="og:url">
+  <meta content="https://www.opennerd.org/assets/og-image.jpg" property="og:image">
   <meta content="1200" property="og:image:width">
   <meta content="630" property="og:image:height">
   <meta content="OpenNerd: live online tech courses in Ghana" property="og:image:alt">
   <meta content="summary_large_image" name="twitter:card">
   <meta content="Apply | OpenNerd" name="twitter:title">
   <meta content="Tell us how to reach you and we will follow up about your programme." name="twitter:description">
-  <meta content="https://www.example.com/assets/og-image.jpg" name="twitter:image">
+  <meta content="https://www.opennerd.org/assets/og-image.jpg" name="twitter:image">
   <meta content="OpenNerd: live online tech courses in Ghana" name="twitter:image:alt">
   <meta content="GH" name="geo.region">
   <meta content="Ghana" name="geo.placename">
@@ -33,7 +33,7 @@
   <link href="site.webmanifest" rel="manifest">
   <link as="font" crossorigin="" href="assets/poppins-700-latin.woff2" rel="preload" type="font/woff2">
   <link as="font" crossorigin="" href="assets/inter-400-latin.woff2" rel="preload" type="font/woff2">
-  <link href="styles.306bc32e.css" rel="stylesheet">
+  <link href="styles.bd4e3468.css" rel="stylesheet">
  </head>
  <body class="apply">
   <a class="skip" href="#main">
@@ -43,19 +43,49 @@
    <a href="index.html">
     <img alt="OpenNerd" decoding="async" height="96" src="assets/logo.webp" width="318">
    </a>
+   <nav aria-label="Main" class="apply-nav">
+    <a href="index.html">
+     Home
+    </a>
+    <a href="index.html#courses">
+     Courses
+    </a>
+    <a href="index.html#faq">
+     FAQ
+    </a>
+    <a href="index.html#contact">
+     Contact
+    </a>
+   </nav>
   </header>
   <main class="apply-main" id="main">
    <h1>
     Apply to OpenNerd
    </h1>
-   <p class="sub">
-    Tell us how to reach you and we'll follow up.
+   <p class="sub" id="apply-sub">
+    Tell us how to reach you. Our admissions team will WhatsApp you to book a short intake assessment.
    </p>
    <div class="apply-card">
+    <noscript>
+     <p>
+      <b>
+       This form needs JavaScript.
+      </b>
+      Please turn it on, or contact admissions directly:
+      <a href="mailto:enquiries@opennerd.org">
+       enquiries@opennerd.org
+      </a>
+      or
+      <a href="https://wa.me/233244152039?text=Hi%2C%20I%20would%20like%20to%20apply.">
+       WhatsApp +233 244 152 039 / +233 240 856 309
+      </a>
+      .
+     </p>
+    </noscript>
     <form id="apply-form" novalidate="">
      <div class="row">
       <div class="field">
-       <label class="req" for="first">
+       <label class="req" for="first" id="first-label">
         First Name
        </label>
        <input autocomplete="given-name" id="first" name="first" placeholder="Kofi" required="" type="text">
@@ -142,13 +172,36 @@
         Software Engineering (Full-Stack Developer)
        </option>
        <option>
-        Digital Marketing &amp; Creative (24-Hour Sprint)
+        Digital Marketing &amp; Creative
        </option>
-       <option>
-        OpenNerd Coding - Kids
+       <option value="OpenNerd Coding - Kids">
+        OpenNerd Coding - Kids (Coming Soon)
        </option>
       </select>
       <div aria-live="polite" class="err">
+      </div>
+     </div>
+     <div hidden="" id="kids-fields">
+      <p class="kids-note">
+       OpenNerd Coding - Kids is for ages 8–14. Please enter a parent or guardian as the contact, and tell us about the child.
+      </p>
+      <div class="row">
+       <div class="field">
+        <label class="req" for="child-first">
+         Child's first name
+        </label>
+        <input aria-describedby="child-first-err" autocomplete="off" id="child-first" name="child_first" type="text">
+        <div aria-live="polite" class="err" id="child-first-err">
+        </div>
+       </div>
+       <div class="field">
+        <label class="req" for="child-age">
+         Child's age
+        </label>
+        <input aria-describedby="child-age-err" autocomplete="off" id="child-age" inputmode="numeric" name="child_age" placeholder="8–14" type="text">
+        <div aria-live="polite" class="err" id="child-age-err">
+        </div>
+       </div>
       </div>
      </div>
      <div class="field">
@@ -163,8 +216,14 @@
        <input autocomplete="off" name="website" tabindex="-1" type="text">
       </label>
      </div>
+     <p class="next-steps" id="next-steps">
+      What happens next: we'll WhatsApp you to book your short intake assessment. We only use your details for admissions.
+      <a href="privacy.html">
+       Privacy policy
+      </a>
+     </p>
      <button class="submit" type="submit">
-      Submit inquiry
+      Submit Application
      </button>
      <p class="form-err" hidden="" id="form-err" role="alert">
      </p>
@@ -183,19 +242,22 @@
      Thanks, we've got it
     </h2>
     <p id="ok-msg">
-     Our admissions team will reach out shortly on the number you provided.
+     Our admissions team will message you on the number you provided to book your short intake assessment.
     </p>
     <button class="btn btn-outline" id="ok-again" type="button">
-     Submit another inquiry
+     Submit another application
     </button>
    </section>
   </main>
   <footer class="apply-foot">
-   Powered by OpenNerd
+   Powered by OpenNerd ·
+   <a href="privacy.html">
+    Privacy policy
+   </a>
   </footer>
-  <script defer="" src="main.e0bef850.js">
+  <script defer="" src="main.8c01d783.js">
   </script>
-  <script defer="" src="apply.2a59625d.js">
+  <script defer="" src="apply.6a05543b.js">
   </script>
  </body>
 </html>

@@ -1,20 +1,20 @@
 # OpenNerd
 
-> OpenNerd (OpenNerd Tech Academy) is a Ghana-based tech academy. It teaches beginner-friendly software engineering and digital marketing programmes live online, plus online coding classes for kids aged 8 to 16, with up to 90% of tuition covered on the career programmes. Fees are in Ghana cedis (GHS).
+> OpenNerd (OpenNerd Tech Academy) is a Ghana-based tech academy. It teaches beginner-friendly software engineering and digital marketing programmes live online, plus online coding classes for kids aged 8 to 14, with 80% of tuition covered on the career programmes. Fees are shown in Ghana cedis (GHS) and US dollars (USD).
 
 ## Programmes
-- [Software Engineering (Full-Stack Developer)](https://www.example.com/software-engineering.html): 24-hour intensive full-stack developer bootcamp: HTML, CSS, JavaScript, React, Node, Express and PostgreSQL, ending in a deployed capstone. 80% fees covered.
-- [Digital Marketing & Creative (24-Hour Sprint)](https://www.example.com/digital-marketing.html): Go from zero to a live ad campaign in 24 hours. Learn Canva design, CapCut video editing and Meta ads in an intensive online sprint. 80% fees covered.
-- [OpenNerd Coding - Kids](https://www.example.com/kids.html): Project-based online coding, AI and leadership classes for kids aged 8–16 in Ghana, held on Saturdays. Coming soon. Register for a course.
+- [Software Engineering (Full-Stack Developer)](https://www.opennerd.org/software-engineering.html): Intensive full-stack developer bootcamp: HTML, CSS, JavaScript, React, Node, Express and PostgreSQL, ending in a deployed capstone. 80% fees covered.
+- [Digital Marketing & Creative](https://www.opennerd.org/digital-marketing.html): Go from zero to a live ad campaign. Learn graphic design, video editing and Meta and TikTok ads in an intensive online sprint. 80% fees covered.
+- [OpenNerd Coding - Kids](https://www.opennerd.org/kids.html): Project-based online coding, AI and leadership classes for kids aged 8–14 in Ghana, held on Saturdays. Join the waitlist.
 
 ## For employers
-- [Hire a graduate](https://www.example.com/hire.html): Hire job-ready developers and digital marketers at no cost to you. Tell us the role and we will shortlist matched graduates, or attend Demo Day.
+- [Hire a graduate](https://www.opennerd.org/hire.html): Hire trained developers and digital marketers at no cost to you. Tell us the role and we will shortlist matched graduates, or attend Demo Day.
 
 ## Contact
-- Email: admissions@opennerd.org
-- Phone: +233 244 152 039 / +233 240 856 309
+- Email: enquiries@opennerd.org
+- Phone: +233 244 152 039 / +233 240 856 309
 - WhatsApp: https://wa.me/233244152039
-- Apply: https://www.example.com/apply.html
+- Apply: https://www.opennerd.org/apply.html
 
 ## Frequently asked questions
 
@@ -22,10 +22,10 @@
 No. You don't need a degree, a computer science certificate, or previous tech experience. You need computer literacy, teachability, and willingness to put in the work, and to pass our intake assessment.
 
 ### How long are the programmes?
-Both career programmes, Software Engineering (Full-Stack Developer) and Digital Marketing & Creative, are 24 hours of live, hands-on training. OpenNerd Coding - Kids runs as a 1–2 year programme on Saturdays.
+Both career programmes, Software Engineering (Full-Stack Developer) and Digital Marketing & Creative, are live, hands-on training programmes. OpenNerd Coding - Kids runs as a 1–2 year programme on Saturdays.
 
 ### Can I join while working or still in school?
-Yes, that's exactly what our weekend classes are for. Live classes run Saturday and Sunday from 7pm to 10pm GMT, so you can train without leaving your current job or studies.
+Yes, that's exactly what our weekend classes are for. Live classes run Saturday and Sunday: 1pm to 4pm GMT for Software Engineering and 1pm to 3pm GMT for Digital Marketing & Creative. You can train without leaving your current job or studies.
 
 ### Can I join from anywhere?
 Yes. Every class is live and interactive online, so you can join from anywhere. Students join from across Ghana, Nigeria, Cameroon, Liberia, Gambia and across the world, and every session is recorded in case you miss one.
@@ -36,53 +36,96 @@ If your light goes off or your network drops, you don't fall behind. Every live 
 ### Does OpenNerd provide laptops?
 Not currently. You'll need your own laptop for training.
 
+## Software Engineering (Full-Stack Developer): key facts
+
+Page: https://www.opennerd.org/software-engineering.html
+Graduates build, test, and deploy complete full-stack web applications from scratch, mastering modern frontend interfaces, backend APIs, relational databases, and production deployment for Ghana’s tech ecosystem and remote engineering teams.
+
+- Duration: 8 modules · 4 phases
+- Delivery: 146 bite-sized lessons + 7 hands-on labs
+- Schedule: Online Saturdays & Sundays · 1pm–4pm GMT
+- Tuition: GHS 490 ($49) · 80% covered
+- Next cohort: Dates to be announced
+
+- Phase 1 · Web Foundations, HTML & CSS: Understand the web & build responsive interfaces
+- Phase 2 · JavaScript & React Frontend: Interactive apps & component-based UI
+- Phase 3 · Node, Express & PostgreSQL: REST APIs & relational databases
+- Phase 4 · Auth, Testing, Deployment & Capstone: Secure, test & ship a production full-stack app
+
 ## Software Engineering (Full-Stack Developer): questions and answers
 
 ### What is the OpenNerd Software Engineering (Full-Stack Developer) programme?
-It is a 24-hour, project-based online bootcamp taught live. Across 8 modules in 4 phases you learn HTML, CSS, JavaScript, React, Node.js, Express and PostgreSQL, and finish with a tested, deployed full-stack capstone project.
+It is a project-based online bootcamp taught live. Across 8 modules in 4 phases you learn HTML, CSS, JavaScript, React, Node.js, Express and PostgreSQL, and finish with a tested, deployed full-stack capstone project.
 
 ### Do I need experience to join the full-stack developer course?
 No. The programme is built for complete beginners. You need computer literacy, willingness to learn, and a pass in the short intake assessment.
 
-### When are the classes and how long is the programme?
-The programme is 24 content hours. Live classes run online on Saturdays and Sundays from 7pm to 10pm GMT, so you can train while working or studying. Every session is recorded.
+### When are the classes?
+Live classes run online on Saturdays and Sundays from 1pm to 4pm GMT, so you can train while working or studying. Every session is recorded.
 
 ### How much does the Software Engineering programme cost?
-80% of tuition fees are covered. Fees are in Ghana cedis (GHS) and you can pay upfront or on a payment plan. Register for a course and our admissions team will confirm the amount and the next cohort date.
+The fee is GHS 490 ($49), with 80% of tuition covered. You can pay upfront or on a payment plan. Fees are shown in Ghana cedis (GHS) and US dollars (USD).
 
 ### What will I be able to do after the programme?
 You will be able to build responsive interfaces with React, create REST APIs with Node.js and Express, design PostgreSQL databases, add secure sign-in with JWT, write automated tests, and deploy a full-stack application.
 
-## Digital Marketing & Creative (24-Hour Sprint): questions and answers
+## Digital Marketing & Creative: key facts
+
+Page: https://www.opennerd.org/digital-marketing.html
+Participants go from zero to a live digital campaign through practical, hands-on training, learning essential graphic design, short-form video editing, and paid marketing workflows built for Ghana’s tech builders, founders, freelancers, and beginners who need fast, real-world results.
+
+- Duration: 4 phases
+- Delivery: Online · live hands-on sprint
+- Schedule: Online Saturdays & Sundays · 1pm–3pm GMT
+- Tuition: GHS 390 ($39) · 80% covered
+- Next cohort: Dates to be announced
+
+- Phase 1 · Design & visual foundations: Core graphic design principles: layout, typography, color contrast, and visual hierarchy. No AI templates first: you learn how to make scroll-stopping flyers and ad creatives from scratch.
+- Phase 2 · Video editing & hooks: Hands-on video editing: cutting raw footage, crafting 3-second hooks, pacing, clean audio, and dynamic captions for Reels, TikTok, and Video ads.
+- Phase 3 · Digital marketing & ad campaigns: Ad copywriting, offer framing, Meta Business Suite setup, TikTok Ads Campaign, and audience targeting for Ghanaian and global markets.
+- Phase 4 · Analytics, portfolio & capstone: Reading ad performance metrics (CTR, reach, leads), optimizing budgets, and packaging your work into a client-ready portfolio. A final sprint where you present your complete campaign.
+
+## Digital Marketing & Creative: questions and answers
 
 ### What is the OpenNerd Digital Marketing & Creative programme?
-It is a 24-hour online sprint in four phases where you learn graphic design in Canva, short-form video editing in CapCut, AI-assisted content creation and Meta (Instagram and Facebook) ad campaigns, and finish with a live campaign and a starter portfolio.
+It is an online sprint in four phases where you learn graphic design, short-form video editing, ad copywriting, and Meta (Instagram and Facebook) and TikTok ad campaigns, and finish with a live campaign and a starter portfolio.
 
 ### Do I need a marketing or design background?
 No. The programme is open to complete beginners, freelancers, small business owners and developers who want to market their own products.
 
-### How long is the programme and when are the classes?
-The programme is 24 hours, taught live online. Weekend classes run on Saturdays and Sundays from 7pm to 10pm GMT, and every session is recorded.
+### When are the classes?
+The programme is taught live online. Weekend classes run on Saturdays and Sundays from 1pm to 3pm GMT, and every session is recorded.
 
 ### How much does the Digital Marketing programme cost?
-80% of tuition fees are covered. Fees are in Ghana cedis (GHS) with upfront and payment-plan options. Register for a course and our admissions team will confirm the amount and the next cohort date.
+The fee is GHS 390 ($39), with 80% of tuition covered. You can pay upfront or on a payment plan. Fees are shown in Ghana cedis (GHS) and US dollars (USD).
 
 ### What will I have at the end of the programme?
 You will have a brand kit, social media designs, short promotional videos, a launched ad campaign and a starter portfolio you can show to freelance clients or employers.
 
+## OpenNerd Coding - Kids: key facts
+
+Page: https://www.opennerd.org/kids.html
+A live online programme for children aged 8–14. Every Saturday, kids learn to code, explore AI and build real projects, growing into confident creators, problem-solvers and young leaders.
+
+- Ages: 8–14
+- Schedule: Online Saturdays · 12noon–3pm GMT
+- Duration: 1–2 years
+- Admissions: Coming Soon
+
+
 ## OpenNerd Coding - Kids: questions and answers
 
 ### What is OpenNerd Coding - Kids?
-It is a live online coding programme for children aged 8 to 16. Every Saturday, kids learn to code, explore AI safely, create and design, and present their projects to the class.
+It is a live online coding programme for children aged 8 to 14. Every Saturday, kids learn to code, explore AI safely, create and design, and present their projects to the class.
 
 ### What ages is the kids coding programme for?
-It is for children and teenagers aged 8 to 16. No previous coding experience is needed, only curiosity and a device to join the live class.
+It is for children and teenagers aged 8 to 14. No previous coding experience is needed, only curiosity and a device to join the live class.
 
 ### When are the kids classes?
 Classes are live online every Saturday from 12noon to 3pm GMT. The programme is a 1 to 2 year pathway.
 
 ### How much does OpenNerd Coding - Kids cost?
-The annual subscription is GHS 7,000 per year, charged in Ghana cedis.
+Fees for OpenNerd Coding - Kids have not been announced yet. Join the waitlist and our admissions team will send the details when admissions open.
 
 ### When does OpenNerd Coding - Kids start?
-Admissions are opening soon. Register your interest and our admissions team will contact you when classes open.
+Admissions dates have not been announced yet. Join the waitlist and our admissions team will contact you when classes open.

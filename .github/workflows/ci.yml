@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  site-and-server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: tools/requirements.txt }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -r tools/requirements.txt
+      - name: Build the site (refuses to build if launch safety checks fail)
+        run: python3 tools/seo.py
+      - name: Audit the built site (FAIL = stop; WARN = content still to fill in)
+        run: python3 tools/check.py
+      - name: Server tests
+        working-directory: backend/server
+        run: npm test
+      - name: Docker image builds and starts healthy
+        run: |
+          docker build -t opennerd-ci .
+          docker run -d --name ci -p 3000:3000 -e ADMIN_TOKEN=ci-token-0123456789 -e POW_SECRET=ci opennerd-ci
+          for i in $(seq 1 20); do curl -fsS localhost:3000/api/health && break || sleep 1; done
+          curl -fsS localhost:3000/api/health
+          curl -fsS localhost:3000/robots.txt | grep -q Sitemap
+          curl -fsS localhost:3000/ | grep -q 'application/ld+json'

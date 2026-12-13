@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.example.com/</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://www.example.com/hire.html</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://www.example.com/software-engineering.html</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://www.example.com/digital-marketing.html</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://www.example.com/kids.html</loc><lastmod>2026-11-28</lastmod></url>
+<url><loc>https://www.opennerd.org/about.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://www.opennerd.org/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://www.opennerd.org/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://www.opennerd.org/hire.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://www.opennerd.org/software-engineering.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://www.opennerd.org/digital-marketing.html</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://www.opennerd.org/kids.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

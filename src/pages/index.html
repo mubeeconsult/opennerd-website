@@ -20,18 +20,7 @@
 <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5">
 </path>
 </svg>
-<span class="announce-desktop">
-<b>
-     Admissions Start Soon:
-    </b>
-    Find the Right Program for You. Register for a course
-    <span class="announce-divider">
-</span>
-    Join an Orientation
-   </span>
-<span class="announce-mobile">
-    Admissions Start Soon → Register for a course
-   </span>
+<span class="announce-desktop"><b>[[BANNER_TEXT]]</b> Find the right programme for you. <a href="apply.html">[[BANNER_APPLY]]</a><span class="announce-divider"></span><a href="#orientation">Join an Orientation</a></span><span class="announce-mobile">[[BANNER_TEXT]] <a href="apply.html">[[BANNER_APPLY]]</a> · <a href="#orientation">Join an Orientation</a></span>
 </div>
 <nav>
 <div class="wrap nav-inner">
@@ -42,24 +31,24 @@
      ☰
     </button>
 <div class="nav-links" id="nav-links">
-<a href="#about">
+<a href="about.html">
       About Us
      </a>
 <div class="dropdown">
-<button type="button" aria-haspopup="true" style="display:flex;align-items:center;gap:4px">
+<button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="courses-menu" style="display:flex;align-items:center;gap:4px">
        Courses
        <svg aria-hidden="true" class="lucide lucide-chevron-down" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg">
 <path d="m6 9 6 6 6-6">
 </path>
 </svg>
 </button>
-<div class="dropdown-menu">
+<div class="dropdown-menu" id="courses-menu">
 <a href="#courses">
 <span class="tag-dot" style="background:var(--violet)">
 </span>
 <span>
          Software Engineering (Full-Stack Developer)
-         <small>Flagship · 24 hours · beginner-friendly</small>
+         <small>Flagship · beginner-friendly</small>
 </span>
 </a>
 <a href="#courses">
@@ -67,7 +56,7 @@
 </span>
 <span>
          Digital Marketing &amp; Creative
-         <small>24 hours · design, video &amp; live ad campaigns</small>
+         <small>Design, video &amp; live ad campaigns</small>
 </span>
 </a>
 <a href="#courses">
@@ -76,23 +65,17 @@
 <span>
          OpenNerd Coding - Kids
          <small>
-          Ages 8–16 · online Saturdays
+          Ages 8–14 · Coming Soon
          </small>
 </span>
 </a>
 </div>
 </div>
-<a href="#fees">
-      Fees
-     </a>
 <a href="hire.html">
       Hire a Graduate
      </a>
-<a href="#experience">
-      Experience
-     </a>
-<a class="btn btn-primary btn-sm" href="apply.html" rel="noopener noreferrer" target="_blank">
-      Register for a course
+<a class="btn btn-primary btn-sm" href="apply.html">
+      Apply now
      </a>
 </div>
 </div>
@@ -102,16 +85,15 @@
 <div class="wrap hero-grid">
 <div>
 <span class="kicker">
-       Live Online · Saturdays and Sundays · Fees in Cedis
+       Live Online · Saturdays and Sundays
       </span>
 <h1>
-       Ghana's leading
-       <span class="accent">tech training hub.</span>
-       Taught live, wherever you are.
+       Weekend tech training for beginners across Ghana and Africa.
+       <span class="accent">Taught live, wherever you are.</span>
       </h1>
 <ul>
 <li>
-        We take complete beginners and turn them into job-ready tech professionals through 24 hours of intensive, project-based training.
+        We take complete beginners through an intensive, project-based start in tech: live training that ends with a real project you can show, such as a deployed full-stack app on GitHub or a live ad campaign.
        </li>
 <li>
         Build real projects and a professional portfolio from week two.
@@ -128,17 +110,12 @@
         WhatsApp Us
        </a>
 </div>
-<p class="hero-note">
-<b>
-        ●
-       </b>
-       Admissions open soon. Join our upcoming orientation event
-      </p>
+<p class="hero-note"><b>●</b> [[HERO_NOTE]]</p>
 </div>
 <div class="hero-img">
 <img alt="OpenNerd and Retrain Africa live virtual event on skills for the 4th Industrial Revolution" src="assets/people/orientation.jpg"/>
 <div class="float-stat">
-<b>Up to 90%</b>
+<b>[[PCT]]%</b>
 <span>of tuition fees covered</span>
 </div>
 </div>
@@ -149,18 +126,19 @@
 <div>
 <h2>Our mission</h2>
 <p>OpenNerd Academy exists to eliminate financial barriers to digital careers by delivering practical, industry-aligned tech education that empowers underserved youth to build real-world software, launch tech careers, and drive local economic growth in Ghana and across the world.</p>
+<p class="research-note"><b>Industry research, not an OpenNerd result:</b> 91% of tech bootcamp graduates report an improved quality of life (60 Decibels benchmark). <a href="about.html">About OpenNerd</a></p>
 </div>
 <div class="num">
-<b>Up to 90%</b>
-<span>Tuition Scholarship</span>
+<b>[[PCT]]%</b>
+<span>Tuition scholarship on the career programmes</span>
 </div>
 <div class="num">
-<b>24 Hours</b>
-<span>Intensive, Project-Based Training</span>
+<b>2</b>
+<span>Career programmes with intensive, project-based training</span>
 </div>
 <div class="num">
-<b>91%</b>
-<span>Quality-of-Life Improvement (Industry Benchmark for Tech Bootcamp Grads, 60 Decibels)</span>
+<b>4</b>
+<span>Graded milestones, ending in a capstone project</span>
 </div>
 </div>
 </div>
@@ -208,23 +186,19 @@
 <h3>
          Software Engineering (Full-Stack Developer)
         </h3>
-<p>Build, test, and deploy complete full-stack web applications in 24 structured hours (React, Node.js, Express, and PostgreSQL), with 7 hands-on labs and a Task Manager capstone live on the web.</p>
+<p>Build, test, and deploy complete full-stack web applications (React, Node.js, Express, and PostgreSQL), with 7 hands-on labs and a Task Manager capstone live on the web.</p>
 <div class="facts-line">
-<b>24 hours</b>
-<i>
-          •
-         </i>
 <span>
           Online · 146 bite-sized lessons
          </span>
 <i>
           •
          </i>
-<b>80% fees covered</b>
+<b>[[FEE:software-engineering]]</b>
 </div>
 <div class="course-cta">
-<a class="btn btn-primary" href="apply.html" rel="noopener noreferrer" target="_blank">
-          Register for a course
+<a class="btn btn-primary" href="apply.html">
+          Apply now
          </a>
 <a class="more" href="#courses">
           Course details →
@@ -240,22 +214,18 @@
 <span class="tag">Intensive bootcamp</span>
 <span class="tag">Beginners welcome</span>
 </div>
-<h3>Digital Marketing &amp; Creative (24-Hour Sprint)</h3>
-<p>Go from zero to a live digital campaign in 24 practical hours. Learn graphic design in Canva, short-form video editing in CapCut, and AI-assisted Meta ad campaigns, built for builders, founders, freelancers, and beginners.</p>
+<h3>Digital Marketing &amp; Creative</h3>
+<p>Go from zero to a live digital campaign through practical, hands-on training. Learn graphic design, short-form video editing, and Meta and TikTok ad campaigns, built for builders, founders, freelancers, and beginners.</p>
 <div class="facts-line">
-<b>24 hours</b>
-<i>
-          •
-         </i>
 <span>Online · live hands-on sprint</span>
 <i>
           •
          </i>
-<b>80% fees covered</b>
+<b>[[FEE:digital-marketing]]</b>
 </div>
 <div class="course-cta">
-<a class="btn btn-primary" href="apply.html" rel="noopener noreferrer" target="_blank">
-          Register for a course
+<a class="btn btn-primary" href="apply.html">
+          Apply now
          </a>
 <a class="more" href="#courses">
           Course details →
@@ -280,44 +250,35 @@
       </span>
 </div>
 <div class="course-grid">
-<article class="course" style="grid-column:1/-1">
+<article class="course course-wide">
 <div class="course-top" style="background:var(--yellow)">
 </div>
 <div class="course-body">
 <div class="course-tags">
 <span class="tag">
-          Ages 8–16
+          Ages 8–14
          </span>
 <span class="tag">
           Online Saturdays · 12noon–3pm GMT
          </span>
 <span class="tag">
-          COMING SOON
+          Coming Soon
          </span>
 </div>
 <h3>
          OpenNerd Coding - Kids
         </h3>
 <p>
-         Africa's premier online school for future innovators. Through project-based learning in coding, AI, and leadership, kids build real apps and games, and grow into innovators, leaders, and entrepreneurs.
+         Live online classes for future innovators. Through project-based learning in coding, AI, and leadership, kids build real apps and games, and grow into innovators, leaders, and entrepreneurs.
         </p>
 <div class="facts-line">
 <b>
           1–2 years
          </b>
-<span>
-          (annual subscription)
-         </span>
-<i>
-          •
-         </i>
-<b>
-          GHS 7,000/year
-         </b>
 </div>
 <div class="course-cta">
-<a class="btn btn-primary" href="apply.html" rel="noopener noreferrer" target="_blank">
-          Register for a course
+<a class="btn btn-primary" href="apply.html">
+          Join the waitlist
          </a>
 <a class="more" href="#courses">
           Course details →
@@ -331,14 +292,14 @@
 <section class="xp" id="experience" style="background:var(--alt)">
 <div class="wrap xp-grid">
 <div class="xp-intro">
-<span class="kicker">The OpenNerd Experience</span>
+<span class="kicker">How it works</span>
 <h2>More than a bootcamp</h2>
 <p>Live teaching, hands-on building and a direct line to employers, designed around learners in Ghana and beyond.</p>
 <div class="xp-ctas">
-<a class="btn btn-primary" href="apply.html" rel="noopener noreferrer" target="_blank">Register for a course</a>
+<a class="btn btn-primary" href="apply.html">Apply now</a>
 </div>
 </div>
-<div class="xp-cards"><article class="xp-card"><span class="xp-num">01</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span><h3>Live weekend classes</h3><p>Saturdays and Sundays, 7pm–10pm GMT, so your week stays free for work or lectures. Miss a session? Every class is recorded and shared.</p><span class="xp-meta">Weekends · Recorded</span></article><article class="xp-card"><span class="xp-num">02</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span><h3>Learn by building</h3><p>Short 8–10 minute lessons, 7 hands-on labs and a deployed full-stack capstone, so you finish with real projects on GitHub.</p><span class="xp-meta">Labs · Capstone</span></article><article class="xp-card"><span class="xp-num">03</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><h3>Fees in cedis, mostly covered</h3><p>Every course fee is shown in Ghana cedis, with up to 90% of tuition covered, so quality training stays within reach.</p><span class="xp-meta">Up to 90% covered</span></article><article class="xp-card"><span class="xp-num">04</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><h3>Demo Day &amp; Hire a Graduate</h3><p>Show your projects to hiring companies at Demo Day &amp; Career Fair, and get matched with employers through Hire a Graduate.</p><span class="xp-meta">Career support</span></article></div>
+<div class="xp-cards"><article class="xp-card"><span class="xp-num">01</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span><h3>Live weekend classes</h3><p>Saturdays and Sundays (1pm–4pm GMT for Software Engineering, 1pm–3pm GMT for Digital Marketing &amp; Creative), so your week stays free for work or lectures. Miss a session? Every class is recorded and shared.</p><span class="xp-meta">Weekends · Recorded</span></article><article class="xp-card"><span class="xp-num">02</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span><h3>Learn by building</h3><p>Short 8–10 minute lessons, 7 hands-on labs and a deployed full-stack capstone, so you finish with real projects on GitHub.</p><span class="xp-meta">Labs · Capstone</span></article><article class="xp-card"><span class="xp-num">03</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><h3>Fees in cedis and dollars, mostly covered</h3><p>Fees are shown in Ghana cedis and US dollars, with [[PCT]]% of tuition covered on the career programmes, so quality training stays within reach.</p><span class="xp-meta">[[PCT]]% covered</span></article><article class="xp-card"><span class="xp-num">04</span><span class="xp-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><h3>Demo Day &amp; Hire a Graduate</h3><p>Show your projects to hiring companies at Demo Day &amp; Career Fair, and get matched with employers through Hire a Graduate.</p><span class="xp-meta">Career support</span></article></div>
 </div>
 </section>
 <section id="fees">
@@ -347,7 +308,7 @@
 <span class="kicker">
        Our Fees
       </span>
-<h2>Enjoy up to 90% of your tuition fees covered.</h2>
+<h2>[[PCT]]% of your tuition fees covered.</h2>
 <p>Investing in your future is an important decision, so we keep things simple.</p>
 </div>
 <div class="fee-cols">
@@ -356,7 +317,8 @@
 <h3>
         Software Engineering (Full-Stack Developer) &amp; Digital Marketing &amp; Creative
        </h3>
-<div class="price">80% fees covered <small>· all fees are in Ghana cedis (GH₵)</small></div>
+<div class="price">[[PCT]]% fees covered <small>· shown in GH₵ and US$</small></div>
+[[FEE_DETAILS]]
 <div class="pay-opts">
 <div class="pay-opt">
 <span class="n">
@@ -367,7 +329,7 @@
            Pay upfront
           </b>
 <span>
-           Full tuition before the programme starts.
+           The full fee before the programme starts.
           </span>
 </div>
 </div>
@@ -386,24 +348,23 @@
 </div>
 </div>
 <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-<a class="btn btn-primary btn-sm" href="apply.html">Register for a course</a>
+<a class="btn btn-primary btn-sm" href="apply.html">Apply now</a>
 </div>
+[[POLICIES]]
 </div>
 <div class="fee-card">
 <span class="tag" style="margin-bottom:10px;display:inline-block">
-        Short programmes
+        Kids programme
        </span>
 <div class="mini-fee">
-<span class="p">
-         GHS 7,000/yr
-        </span>
 <b>
          OpenNerd Coding - Kids
         </b>
 <span>
-         Ages 8–16 · coming soon
+         Ages 8–14 · Coming Soon
         </span>
 </div>
+<a class="btn btn-outline btn-sm fee-kids-cta" href="apply.html">Join the waitlist</a>
 </div>
 </div>
 </div>
@@ -431,7 +392,7 @@
          +233 244 152 039
         </span>
 </a>
-<a class="contact-row" href="mailto:admissions@opennerd.org">
+<a class="contact-row" href="mailto:enquiries@opennerd.org">
 <span class="ic">
 <svg aria-hidden="true" class="lucide lucide-mail" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="color:var(--violet)" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
 <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7">
@@ -444,7 +405,7 @@
 <small>
           Email us
          </small>
-         admissions@opennerd.org
+         enquiries@opennerd.org
         </span>
 </a>
 <div class="contact-row"><span class="ic"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="color:var(--violet)" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span><div><small>Follow us</small><div class="social-row" data-social=""></div></div></div>
@@ -453,7 +414,16 @@
 <img alt="Students learning in a live class" src="assets/people/campus2.jpg"/>
 </div>
 </section>
-<section>
+<section id="orientation" style="background:var(--alt)">
+<div class="wrap">
+<div class="section-head">
+<span class="kicker">Orientation</span>
+<h2>Meet us before you decide</h2>
+[[ORIENTATION]]
+</div>
+</div>
+</section>
+<section id="faq">
 <div class="wrap">
 <div class="section-head">
 <span class="kicker">
@@ -473,11 +443,11 @@
 </details>
 <details>
 <summary>How long are the programmes?</summary>
-<p>Both career programmes, Software Engineering (Full-Stack Developer) and Digital Marketing &amp; Creative, are 24 hours of live, hands-on training. OpenNerd Coding - Kids runs as a 1–2 year programme on Saturdays.</p>
+<p>Both career programmes, Software Engineering (Full-Stack Developer) and Digital Marketing &amp; Creative, are live, hands-on training programmes. OpenNerd Coding - Kids runs as a 1–2 year programme on Saturdays.</p>
 </details>
 <details>
 <summary>Can I join while working or still in school?</summary>
-<p>Yes, that's exactly what our weekend classes are for. Live classes run Saturday and Sunday from 7pm to 10pm GMT, so you can train without leaving your current job or studies.</p>
+<p>Yes, that's exactly what our weekend classes are for. Live classes run Saturday and Sunday: 1pm to 4pm GMT for Software Engineering and 1pm to 3pm GMT for Digital Marketing &amp; Creative. You can train without leaving your current job or studies.</p>
 </details>
 <details>
 <summary>Can I join from anywhere?</summary>
@@ -506,12 +476,10 @@
       </h2>
 <p>Your journey to a fulfilling tech career starts here. Register in minutes, or chat with our admissions team on WhatsApp.</p>
 <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-<a class="btn btn-primary" href="apply.html" rel="noopener noreferrer" target="_blank">
-        Register for a course
+<a class="btn btn-primary" href="apply.html">
+        Apply now
        </a>
-<a class="btn btn-outline" href="https://wa.me/233244152039" rel="noopener noreferrer" target="_blank">
-        WhatsApp Us
-       </a>
+
 </div>
 </div>
 </div>
@@ -524,7 +492,7 @@
 <span class="foot-logo">
 <img alt="OpenNerd" src="assets/logo.png"/>
 </span>
-<p style="color:var(--sub);font-size:.88rem">Ghana's leading tech training hub. Taught live, wherever you are.</p>
+<p style="color:var(--sub);font-size:.88rem">Live online tech training for beginners. Taught live, wherever you are.</p>
 </div>
 <div>
 <h4>
@@ -544,8 +512,14 @@
 <h4>
        Company
       </h4>
+<a href="about.html">
+       About us
+      </a>
 <a href="hire.html">
        Hire a Graduate
+      </a>
+<a href="privacy.html">
+       Privacy policy
       </a>
 <a href="#" rel="noopener noreferrer" target="_blank">
        Blog
@@ -562,14 +536,14 @@
 </svg>
        +233 244 152 039
       </a>
-<a href="mailto:admissions@opennerd.org" style="display:flex;align-items:center;gap:8px">
+<a href="mailto:enquiries@opennerd.org" style="display:flex;align-items:center;gap:8px">
 <svg aria-hidden="true" class="lucide lucide-mail" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="color:var(--primary)" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg">
 <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7">
 </path>
 <rect height="16" rx="2" width="20" x="2" y="4">
 </rect>
 </svg>
-       admissions@opennerd.org
+       enquiries@opennerd.org
       </a>
 <div style="margin-top:14px">
 <a href="#" rel="noopener noreferrer" style="display:inline;margin-right:12px" target="_blank">

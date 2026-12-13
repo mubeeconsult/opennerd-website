@@ -8,7 +8,7 @@
   };
 
   // Remember where the visitor came from so the apply form can send it along with the lead.
-  // localStorage (not sessionStorage) because "Register for a course" opens the form in a NEW tab, which does not inherit sessionStorage.
+  // localStorage (not sessionStorage) so the first-visit source survives navigation to the application form and later visits.
   // Kept for 30 days; falls back to sessionStorage if localStorage is blocked.
   const store = (() => { try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); return localStorage; } catch (e) { return sessionStorage; } })();
   const read = () => { try { const a = JSON.parse(store.getItem('attr') || '{}'); return a.ts && Date.now() - a.ts < 30 * 864e5 ? a : {}; } catch (e) { return {}; } };

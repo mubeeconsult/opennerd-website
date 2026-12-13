@@ -1,0 +1,233 @@
+/* =====================================================================
+   POLISH LAYER: loaded LAST (see tools/seo.py). One place for the design-system decisions:
+   - ONE container width, so nav, hero and every section share the same left/right edges
+   - ONE primary action colour (accessible orange, 4.7:1 with white text); navy is for secondary
+   - calmer type (body 400, not 500), consistent section rhythm
+   - layouts that fill their space (no stranded cards, no crushed columns)
+   Edit the tokens below to change the look site-wide.
+   ===================================================================== */
+:root {
+  --cta: #CF4300;          /* white text on this = 4.7:1 (WCAG AA) */
+  --cta-hover: #B63C02;
+  --yellow: #CF4300; --orange: #CF4300; --yellow-dark: #B63C02;
+  --container: 1200px;
+  --gutter: 28px;
+  --sec-y: clamp(56px, 7vw, 96px);
+  --r: 20px;
+}
+@media (max-width: 560px) { :root { --gutter: 20px; } }
+
+/* ---------- Type: lighter body, balanced headings ---------- */
+body { font-weight: 400; line-height: 1.7; }
+p, li, dd { font-weight: 400; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h2 { font-size: clamp(1.65rem, 3.3vw, 2.3rem); line-height: 1.15; }
+.section-head { max-width: 720px; margin-bottom: clamp(32px, 4vw, 52px); }
+.section-head p { font-size: 1.06rem; }
+section { padding: var(--sec-y) 0; }
+.kicker { font-size: .74rem; padding: 6px 14px; }
+
+/* ---------- One container for everything ---------- */
+.wrap, nav .wrap.nav-inner, .hero > .wrap, .impact > .wrap {
+  max-width: var(--container); padding-left: var(--gutter); padding-right: var(--gutter);
+}
+
+/* ---------- Buttons: orange = the action, outline = the alternative ---------- */
+.btn-primary, .mobile-cta a.primary, .apply-card .submit,
+.hero-ctas .btn-primary, nav .btn-primary, .cta-band .btn-primary {
+  background: var(--cta); color: #fff;
+  box-shadow: 0 1px 2px #14233A33, 0 12px 22px -12px #CF4300CC;
+}
+.btn-primary:hover, .mobile-cta a.primary:hover, .apply-card .submit:hover,
+.hero-ctas .btn-primary:hover, nav .btn-primary:hover, .cta-band .btn-primary:hover {
+  background: var(--cta-hover); color: #fff;
+  box-shadow: 0 2px 4px #14233A33, 0 16px 26px -12px #B63C02E6;
+}
+.mobile-cta a.primary { border-color: transparent; }
+.btn-outline:hover { border-color: var(--ink); }
+.btn-sm { min-height: 44px; }
+.more, .course-cta a.more { color: var(--ink); text-decoration: underline; text-decoration-color: #14233A33; text-underline-offset: 4px; }
+.more:hover, .course-cta a.more:hover { color: var(--cta); text-decoration-color: var(--cta); }
+
+/* ---------- Navigation ---------- */
+.nav-inner { height: 76px; }
+.logo { height: 46px; }
+.nav-links { gap: 28px; }
+.nav-links > a:not(.btn), .dropdown > button { font-size: .97rem; font-weight: 500; }
+.nav-links > a[aria-current="page"] { font-weight: 700; }
+.nav-links > a[aria-current="page"]::after { transform: scaleX(1); }
+.nav-links .btn-sm { padding: 12px 24px; font-size: .97rem; }
+.dropdown-menu { box-shadow: var(--shadow-hover); border-radius: 16px; padding: 10px; }
+.dropdown-menu a { padding: 12px 14px; }
+@media (max-width: 920px) {
+  .nav-inner { height: 64px; }
+  .logo { height: 40px; }
+  .nav-links {
+    top: 100%; gap: 6px; padding: 14px var(--gutter) 22px; align-items: stretch;
+    max-height: calc(100vh - 120px); overflow-y: auto;
+  }
+  .nav-links > a:not(.btn), .dropdown > button { padding: 12px 0; font-size: 1.05rem; width: 100%; border-bottom: 1px solid var(--line); }
+  .nav-links > a:not(.btn)::after { display: none; }
+  .dropdown-menu { box-shadow: none; border: 0; background: none; border-radius: 0; padding: 4px 0 8px 4px; min-width: 0; }
+  .dropdown-menu a { padding: 10px 0; }
+  .nav-links .btn-sm { margin: 10px 0 0; width: 100%; padding: 14px 24px; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(40px, 6vw, 84px) 0 clamp(64px, 8vw, 104px); }
+.hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 3.7vw, 3.15rem); line-height: 1.1; }
+.hero ul:not(.trust) { margin: 26px 0 32px; gap: 14px; }
+.hero ul li { font-size: 1.05rem; line-height: 1.6; }
+.hero-ctas .btn { padding: 15px 30px; font-size: 1.02rem; }
+.hero-note { margin-top: 20px; font-size: .92rem; }
+.hero-img { margin-bottom: 30px; }
+.hero-img img { aspect-ratio: 4 / 3; border-radius: 28px; }
+.float-stat { left: 24px; bottom: -30px; padding: 18px 24px; }
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-img { margin-bottom: 24px; }
+  .float-stat { left: 14px; bottom: -22px; padding: 14px 18px; }
+}
+
+/* ---------- Mission band: copy on top, three stats underneath ---------- */
+.impact { padding: clamp(52px, 6vw, 84px) 0; }
+.impact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); align-items: stretch; }
+.impact-grid > div:first-child { grid-column: 1 / -1; padding: 0 0 clamp(32px, 4vw, 48px); }
+.impact-grid > div:first-child p { max-width: 74ch; font-size: 1.04rem; }
+.impact h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 14px; }
+.impact .num {
+  border-left: 0; border-top: 1px solid #FFFFFF2E; padding: 26px 0 0; justify-content: flex-start;
+}
+.impact .num b { white-space: normal; font-size: clamp(2.6rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -.03em; }
+.impact .num span { margin-top: 10px; max-width: 30ch; font-size: .97rem; line-height: 1.5; }
+.impact .research-note {
+  margin-top: 22px; padding-left: 16px; border-left: 3px solid var(--on-dark);
+  color: #B9C4D6; font-size: .9rem; max-width: 74ch;
+}
+.impact .research-note a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.impact .research-note b { color: #fff; }
+@media (max-width: 700px) {
+  .impact-grid { grid-template-columns: minmax(0, 1fr); }
+  .impact .num { flex-direction: row; align-items: center; gap: 18px; padding: 18px 0; }
+  .impact .num b { flex: none; min-width: 2.6ch; font-size: 2.4rem; }
+  .impact .num span { margin-top: 0; }
+}
+
+/* ---------- Course cards ---------- */
+.course-grid { gap: 24px; }
+.group-label { margin: 40px 0 18px; }
+.group-label:first-of-type { margin-top: 0; }
+.course-body { padding: 28px; gap: 12px; }
+.course h3 { font-size: 1.28rem; }
+.course p { font-size: .96rem; }
+.course .facts-line { font-size: .86rem; }
+.course .facts-line b { font-size: .95rem; }
+.card-next { margin: 4px 0 0; padding: 9px 14px; border-radius: 10px; background: var(--alt); color: var(--ink); font-size: .87rem; }
+.course-cta { padding-top: 14px; }
+.course-wide { grid-column: 1 / -1; }
+.course-body > p.card-next { flex: none; }
+.course-wide .course-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; row-gap: 12px; align-items: center;
+}
+.course-wide .course-body > * { grid-column: 1; }
+.course-wide .course-body > .course-cta {
+  grid-column: 2; grid-row: 1 / span 5; margin: 0; padding: 0;
+  flex-direction: column; align-items: stretch; text-align: center; min-width: 200px;
+}
+@media (max-width: 760px) {
+  .course-body { padding: 22px; }
+  .course-wide .course-body { display: flex; }
+  .course-wide .course-body > .course-cta { flex-direction: row; align-items: center; text-align: left; min-width: 0; padding-top: 14px; }
+}
+
+/* ---------- "More than a bootcamp" ---------- */
+.xp-grid { align-items: start; gap: clamp(32px, 5vw, 64px); }
+.xp-card { padding: 28px 24px 22px; }
+.xp-num { color: #DDE3EC; }
+.xp-ic { background: var(--ink); }
+
+/* ---------- Fees ---------- */
+.fee-cols { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.fee-card { border: 1px solid var(--line); border-top: 4px solid var(--cta); padding: 32px; display: flex; flex-direction: column; }
+.fee-card + .fee-card { border-top-color: var(--primary); }
+.fee-card .tag { align-self: flex-start; }
+.fee-card h3 { font-size: 1.12rem; line-height: 1.35; text-wrap: pretty; }
+.fee-card .price { font-size: clamp(1.7rem, 3vw, 2.2rem); color: var(--cta); margin-top: 10px; }
+.fee-detail { padding: 16px 18px; }
+.fee-detail dl { gap: 8px 20px; }
+.pay-opt { padding: 14px 16px; }
+.fee-card .btn { align-self: flex-start; }
+.fee-kids-cta { margin-top: 4px; align-self: flex-start; }
+.mini-fee { padding: 8px 0 22px; }
+.mini-fee b { font-size: 1.1rem; font-family: var(--font-display); }
+.mini-fee span { display: block; margin-top: 4px; font-size: .92rem; }
+@media (max-width: 920px) { .fee-cols { grid-template-columns: minmax(0, 1fr); } .fee-card { padding: 24px; } }
+
+/* ---------- Campus / contact ---------- */
+.campus-grid { gap: clamp(32px, 5vw, 64px); }
+.contact-row { padding: 14px 18px; }
+
+/* ---------- FAQ: the whole row is the click target ---------- */
+.faq-wrap { max-width: 800px; }
+details { padding: 0; overflow: hidden; margin-bottom: 12px; }
+summary { padding: 18px 22px; min-height: 56px; }
+summary:hover { color: var(--cta); }
+details > :not(summary) { margin: 0 22px 20px; }
+details[open] summary { padding-bottom: 12px; }
+
+/* ---------- CTA band ---------- */
+.cta-band { padding: clamp(40px, 6vw, 68px) clamp(22px, 5vw, 48px); }
+.cta-band h2 { text-wrap: balance; }
+.cta-band .btn { margin: 4px; }
+
+/* ---------- Floating WhatsApp: compact icon, label on hover/focus ---------- */
+.wa-float { padding: 15px; gap: 0; right: 20px; bottom: 20px; }
+.wa-float span { font-size: 0; transition: font-size .15s; }
+.wa-float:hover, .wa-float:focus-visible { padding: 14px 20px 14px 16px; gap: 9px; }
+.wa-float:hover span, .wa-float:focus-visible span { font-size: .92rem; }
+
+/* ---------- Inner-page heroes (hire, about, course pages) ---------- */
+.chero { padding: clamp(40px, 5vw, 68px) 0 clamp(32px, 4vw, 56px); }
+.chero-grid { gap: clamp(32px, 5vw, 64px); }
+.chero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+
+/* hire: three steps side by side */
+@media (min-width: 861px) {
+  .blocks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .block { grid-template-columns: 1fr; gap: 16px; padding: 28px; align-content: start; }
+  .block .step-n { width: 48px; min-width: 48px; height: 48px; padding: 0; font-size: 1rem; }
+}
+
+/* ---------- Course pages: aligned phase badges ---------- */
+@media (min-width: 521px) {
+  .cp-phase { grid-template-columns: 84px minmax(0, 1fr); gap: 22px; padding: 26px; }
+  .cp-badge { width: 84px; min-width: 84px; padding: 0; }
+}
+.cp-facts { gap: 14px; }
+
+/* ---------- Apply page ---------- */
+.apply-main { max-width: 460px; padding-top: 40px; }
+.apply-card { padding: 28px; }
+.apply-nav a { padding: 6px 0; border-bottom: 2px solid transparent; }
+.apply-nav a:hover { border-bottom-color: var(--cta); }
+.apply-card .next-steps { background: var(--alt); border-radius: 12px; padding: 12px 14px; margin: 8px 0 16px; }
+.apply-card .submit { min-height: 52px; }
+@media (max-width: 560px) { .apply-card { padding: 20px; } }
+
+/* ---------- Footer ---------- */
+footer { padding-top: clamp(48px, 6vw, 72px); }
+
+/* ---------- Keyboard focus that is always visible ---------- */
+a:focus-visible, button:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+.hero-img img, .chero img { max-width: 100%; height: auto; }
+
+/* hire: skill cards */
+.person-card { padding: 26px 28px; }
+.person-card h3 { margin-bottom: 10px; font-size: 1.15rem; }
+.person-card p { font-size: .95rem; }
+.block h2 { margin-bottom: 8px; }
+
+/* apply page: its small <nav> should not inherit the site nav's bar styling */
+nav.apply-nav { border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; position: static; }

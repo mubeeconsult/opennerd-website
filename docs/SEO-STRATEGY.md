@@ -25,7 +25,7 @@ Results were dominated by:
 
 ## 2. Keyword clusters (intent -> target page)
 
-OpenNerd is **online, live, on weekends, priced in cedis, with up to 90% of tuition covered**. Those are your differentiators, so target "online" + "Ghana" and the funding angle, not a city.
+OpenNerd is **online, live, on weekends, priced in cedis and dollars, with 80% of tuition covered**. Those are your differentiators, so target "online" + "Ghana" and the funding angle, not a city.
 
 | Cluster | Example queries (verify volume) | Intent | Page |
 |---|---|---|---|
@@ -68,10 +68,10 @@ What moves the needle more than any markup: get real mentions of OpenNerd on oth
 
 ## 4. Conversion layer (built)
 
-- Sticky mobile bar: **Call / WhatsApp / Register for a course**.
-- Every "Register for a course" button opens your registration page (`registerUrl` in `site.config.json`) in a new tab.
+- Sticky mobile bar: **Call / WhatsApp / Apply now**.
+- Every "Apply now" / "Join the waitlist" button opens your registration page (`registerUrl` in `site.config.json`) in the same tab.
 - WhatsApp links open with a pre-filled, page-specific message; "Join an Orientation" opens a WhatsApp enquiry.
-- The enquiry form (`apply.html`, linked from every "Register for a course" button) posts to the backend set as `submitUrl` in `site.config.json` (`backend/server`). It never opens WhatsApp, and it shows an error rather than silently discarding a lead.
+- The enquiry form (`apply.html`, linked from every "Apply now" / "Join the waitlist" button) posts to the backend set as `submitUrl` in `site.config.json` (`backend/server`). It never opens WhatsApp, and it shows an error rather than silently discarding a lead.
 - Events fired (GA4/GTM when you add an ID): `click_call`, `click_whatsapp`, `click_email`, `click_register`, `click_social`, `click_apply`, `generate_lead`. Mark `click_register` and `generate_lead` as key events.
 - Inputs are 16 px on mobile, tap targets are at least 44 px, and each phone number is its own tap-to-call link.
 
@@ -138,4 +138,14 @@ Each post: one target query, 1,200+ words of original material, author byline, i
 - [ ] Submit sitemap; test with Rich Results Test and PageSpeed Insights
 - [ ] Add a privacy policy page (the apply form collects personal data) and a cookie notice if you enable analytics
 - [ ] Read every FAQ answer on the course pages and the homepage; correct anything that is not true today
-- [ ] Course fees and the 80% / up to 90% coverage claims on the site are confirmed correct
+- [ ] Course fees and the 80% coverage claim on the site are confirmed correct
+
+## 10. Optimisation pass (Dec 2026)
+- Course pages now use the keyword-rich H1 from the `SEO` block in `tools/seo.py` (it was defined but never applied).
+- Homepage title now names Ghana and the two course areas.
+- `robots.txt` no longer disallows `/apply.html`, so crawlers can read its `noindex` tag (a Disallow hides it). `/api/` and `/admin/` stay blocked.
+- More AI crawlers listed (search: DuckAssistBot, MistralAI-User, Amazonbot; training: Meta-ExternalAgent, cohere-ai).
+- `about.html` is typed `AboutPage` in the schema graph.
+- Each course page links to a related programme, All programmes and Hire (internal linking).
+- `llms-full.txt` now carries each course's key facts (schedule, fee, cohort) and curriculum phases, not just FAQs.
+- Fixed a content conflict: the Kids page said "8 and 16" in one place and 8–14 everywhere else.

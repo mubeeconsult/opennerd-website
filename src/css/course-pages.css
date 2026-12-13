@@ -5,7 +5,7 @@
 .cp-hero h1 { margin-bottom: 18px; }
 .cp-lede { color: var(--sub); font-size: 1.05rem; max-width: 580px; margin-bottom: 28px; }
 .cp-img { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-hover); }
-.cp-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.cp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-top: 40px; }
 .cp-fact { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; box-shadow: var(--shadow); }
 .cp-fact small { display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); font-weight: 700; }
 .cp-fact b { display: block; margin-top: 8px; font-size: .95rem;}
@@ -19,6 +19,7 @@ section.cp-sec { padding: 64px 0; }
 .cp-eyebrow { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--sub); font-weight: 700; }
 .cp-phase h3 { font-size: 1.15rem; margin: 2px 0 6px; }
 .cp-phase p { font-size: .9rem; color: var(--sub); }
+.cp-phase p + p { margin-top: 6px; }   /* the Milestone sits on its own line */
 .cp-tablecard { background: #fff; border-radius: 16px; box-shadow: var(--shadow); overflow-x: auto; }
 .cp-tablecard table { width: 100%; border-collapse: collapse; min-width: 640px; }
 .cp-tablecard th { text-align: left; font-size: .8rem; padding: 16px 20px;}

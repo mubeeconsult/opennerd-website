@@ -1,8 +1,8 @@
 {
-  "_README": "Edit this file, then run: python3 tools/seo.py   (needs: pip install beautifulsoup4 pillow rcssmin rjsmin). Phone, email and registerUrl are OpenNerd's. Fill in \"social\" with your profile URLs (the logos on the site link to them). Before launch, also replace the remaining reference-company copy in src/pages/ and tools/course_pages.py, then set stillTemplate to false and launch to true.",
-  "launch": false,
-  "stillTemplate": true,
-  "url": "https://www.example.com",
+  "_README": "Edit this file, then run: python3 tools/seo.py   (needs: pip install beautifulsoup4 pillow rcssmin rjsmin). Phone, email and registerUrl are OpenNerd's. Fill in \"social\" with your profile URLs (the logos on the site link to them). Before launch, also replace the remaining reference-company copy in src/pages/ and tools/course_pages.py, then set stillTemplate to false and launch to true. The \"content\" block holds facts the site cannot invent (fees, dates, team, policies); anything left empty is simply not shown.",
+  "launch": true,
+  "stillTemplate": false,
+  "url": "https://www.opennerd.org",
   "name": "OpenNerd",
   "brand": "OpenNerd",
   "alternateName": [
@@ -10,9 +10,9 @@
   ],
   "phone": "+233244152039",
   "phone2": "+233240856309",
-  "phoneDisplay": "+233 244 152 039 / +233 240 856 309",
+  "phoneDisplay": "+233 244 152 039 / +233 240 856 309",
   "whatsapp": "233244152039",
-  "email": "admissions@opennerd.org",
+  "email": "enquiries@opennerd.org",
   "address": null,
   "addressDisplay": "",
   "geo": null,
@@ -28,13 +28,82 @@
   "registerUrl": "apply.html",
   "submitUrl": "/api/enquiries",
   "social": {
-    "linkedin": "",
-    "instagram": "",
+    "linkedin": "https://www.linkedin.com/company/opennerd/",
+    "instagram": "https://www.instagram.com/opennerdofficial/",
     "facebook": "",
-    "x": "",
+    "x": "https://x.com/OpenNerdOfcl",
     "youtube": "",
-    "tiktok": ""
+    "tiktok": "https://www.tiktok.com/@opennerdofficial"
   },
   "blogUrl": "",
-  "aiTraining": "allow"
+  "aiTraining": "allow",
+  "content": {
+    "scholarshipPercent": 80,
+    "fees": {
+      "software-engineering": {
+        "fullTuition": null,
+        "youPay": 490,
+        "deposit": null,
+        "monthly": null,
+        "months": null,
+        "includes": "",
+        "youPayUsd": 49
+      },
+      "digital-marketing": {
+        "fullTuition": null,
+        "youPay": 390,
+        "deposit": null,
+        "monthly": null,
+        "months": null,
+        "includes": "",
+        "youPayUsd": 39
+      }
+    },
+    "cohorts": {
+      "software-engineering": {
+        "start": "",
+        "deadline": ""
+      },
+      "digital-marketing": {
+        "start": "",
+        "deadline": ""
+      },
+      "kids": {
+        "start": "",
+        "deadline": ""
+      }
+    },
+    "orientation": {
+      "date": "",
+      "time": "",
+      "joinLink": ""
+    },
+    "demoDay": {
+      "date": ""
+    },
+    "about": {
+      "startedYear": "",
+      "registration": "",
+      "location": "",
+      "partners": []
+    },
+    "team": [],
+    "stories": [],
+    "policies": {
+      "refund": "",
+      "attendance": "",
+      "certificate": ""
+    },
+    "kidsSafety": {
+      "instructorVetting": "",
+      "supervision": "",
+      "recordings": "",
+      "dataHandling": "",
+      "breaks": "",
+      "ageGrouping": ""
+    },
+    "social_note": "Social icons only appear for accounts you fill in under \"social\".",
+    "admissionsResponse": "",
+    "fees_note": "youPay = the fee a student is charged (in GHS), youPayUsd = the same fee in US dollars. fullTuition is optional."
+  }
 }

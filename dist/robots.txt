@@ -1,3 +1,34 @@
-# Pre-launch: blocking all crawlers. Set "launch": true in site.config.json when ready.
+# Search engines and AI answer engines may crawl everything except the form and the server routes.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# AI search / answer engines: allowed, so they can cite and link your pages.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# AI training crawlers: allowed (change with "aiTraining" in site.config.json).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://www.opennerd.org/sitemap.xml

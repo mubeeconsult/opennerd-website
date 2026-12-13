@@ -144,7 +144,7 @@ footer h2 {font-family: var(--font-display);}
 footer div[style*="display:flex"] { flex-wrap: wrap; }
 .contact-row a, footer div[style*="display:flex"] a { color: inherit; font-weight: 700; }
 .contact-row a:hover, footer div[style*="display:flex"] a:hover { color: var(--primary); text-decoration: underline; }
-/* ---------- Apply page: confirmation view (replaces the form after "Submit inquiry") ---------- */
+/* ---------- Apply page: confirmation view (replaces the form after "Submit Application") ---------- */
 .apply-main.is-done { display: flex; flex-direction: column; justify-content: center; max-width: 520px; padding-bottom: 96px; }
 .apply-main.is-done > h1, .apply-main.is-done > .sub, .apply-main.is-done > .apply-card { display: none; }
 .apply-success { text-align: center; outline: none; }
@@ -208,7 +208,7 @@ nav { background: #FFFFFFEB; -webkit-backdrop-filter: saturate(180%) blur(14px);
 .course, .block, .fee-card, .cp-phase { border-radius: var(--r); }
 .course:hover, .block:hover { transform: translateY(-3px); }
 .course-top { height: 5px; }
-.tag.hot { background: var(--yellow); }
+.tag.hot { background: #CF4300; }
 .more, .course-cta a.more { color: var(--ink); }
 .more:hover { color: var(--yellow); }
 details { border-radius: 14px; box-shadow: none; }
@@ -265,7 +265,7 @@ footer a:hover { color: var(--yellow); }
 .field label.req::after { content: ' *'; color: var(--primary); }
 
 /* ---------- Accessibility: white text on these fills needs 4.5:1 ---------- */
-.tag.hot, .cp-ill, .cp-band .btn-primary, .cta-band .btn-primary { background: #CF4300; }
+.tag.hot, .cp-ill, .cp-band .btn-primary, .cta-band .btn-primary { background: var(--yellow); }
 .cp-band .btn-primary:hover, .cta-band .btn-primary:hover { background: #B63C02; }
 .cp-tablecard:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
@@ -346,7 +346,7 @@ nav .btn-primary:hover { background: #F0540A; }
 /* campus photo: show the whole 3:2 picture instead of cropping it into a square */
 .campus-grid img { aspect-ratio: 3 / 2; height: auto; object-fit: cover; object-position: center; border-radius: 24px; }
 
-/* hero pill ("Live Online · Saturdays and Sundays · Fees in Cedis"): solid navy, white text, glowing orange dot */
+/* hero pill ("Live Online · Saturdays and Sundays"): solid navy, white text, glowing orange dot */
 .hero .kicker { background: var(--ink); color: #fff; font-size: .9rem; font-weight: 800; letter-spacing: .12em; padding: 13px 22px; border: 0; box-shadow: 0 14px 26px -14px #14233A99; }
 .hero .kicker::before { width: 10px; height: 10px; margin-right: 12px; background: #FF7A33; box-shadow: 0 0 0 4px #FF7A3340; }
 @media (prefers-reduced-motion: no-preference) {
@@ -399,3 +399,52 @@ footer .social-link:hover, footer .social-link:focus-visible { background: var(-
 .chero img { aspect-ratio: 16 / 9; height: auto; width: 100%; object-fit: cover; align-self: center; }
 /* course hero photos are 3:2: show the whole scene, not a 5:4 centre crop */
 .cp-img { aspect-ratio: 3 / 2; }
+
+
+/* ---- review fixes (Dec 2026) ---- */
+/* phone numbers never break across lines */
+a[href^="tel:"], .phones a { white-space: nowrap; }
+/* nav now has more links: tighter gap so it fits on one line */
+.nav-links { gap: 22px; }
+@media (min-width: 921px) and (max-width: 1180px) { .nav-links { gap: 16px; } .nav-links > a:not(.btn), .dropdown > button { font-size: .94rem; } .nav-links .btn-sm { padding: 12px 18px; } }
+.research-note { margin-top: 12px; font-size: .86rem; color: var(--sub); }
+.card-next { margin: 10px 0 0; font-size: .88rem; color: var(--sub); font-weight: 600; }
+.fee-detail { margin: 14px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--primary-soft); font-size: .93rem; }
+.fee-detail dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+.fee-detail dt { font-weight: 700; color: var(--ink); }
+.fee-detail dd { margin: 0; }
+.fee-detail + .fee-detail, .policy-list { margin-top: 12px; }
+.policy-list { font-size: .9rem; color: var(--sub); }
+.policy-list b { color: var(--ink); }
+.orient-box { max-width: 640px; margin: 18px auto 0; text-align: center; }
+.orient-box p { margin-bottom: 14px; }
+.about-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 48px; align-items: start; }
+.about-grid h2 { font-size: 1.35rem; margin: 22px 0 8px; }
+.about-grid h2:first-child { margin-top: 0; }
+.about-facts { border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 22px 24px; }
+.about-facts h2 { font-size: 1.1rem; margin: 0 0 12px; }
+.about-facts dl { margin: 0; display: grid; gap: 12px; }
+.about-facts dt { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); }
+.about-facts dd { margin: 2px 0 0; }
+.people-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 18px; }
+.person-card { border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 20px 22px; }
+.person-card h3 { font-size: 1.1rem; margin: 0 0 2px; }
+.person-card .role { color: var(--sub); font-size: .9rem; font-weight: 600; margin-bottom: 8px; }
+.legal { max-width: 760px; }
+.legal h2 { font-size: 1.25rem; margin: 26px 0 8px; }
+.legal-note { margin-top: 28px; color: var(--sub); font-size: .88rem; }
+.kids-note { margin: 0 0 10px; font-size: .92rem; color: var(--sub); }
+.next-steps { margin: 4px 0 14px; font-size: .92rem; color: var(--sub); }
+.next-steps a, .apply-foot a { color: var(--primary); text-decoration: underline; }
+.apply-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.apply-nav { display: flex; gap: 18px; flex-wrap: wrap; font-weight: 600; font-size: .95rem; }
+.apply-nav a { color: var(--ink); }
+.safety { max-width: 760px; margin: 0 auto; }
+.safety ul { padding-left: 20px; }
+.safety li { margin: 6px 0; }
+@media (max-width: 920px) { .about-grid { grid-template-columns: 1fr; gap: 28px; } }
+.cp-next { margin: 14px 0 0; font-size: .95rem; color: var(--sub); }
+.cp-next a { color: var(--primary); text-decoration: underline; font-weight: 600; }
+.apply-foot { text-align: center; }
+.apply-foot a { display: inline; }
+.fee-detail > b { display: block; margin-bottom: 8px; }

@@ -19,11 +19,49 @@ I = dict(
     palette='<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
     mega='<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>')
 
+# ------------------------------------------------------------------ config-driven facts
+CFG = {}   # set by tools/seo.py: the parsed site.config.json
+def _c(): return CFG.get('content', {})
+def pct(): return _c().get('scholarshipPercent', 80)
+def T(s): return s.replace('[[PCT]]', str(pct()))
+def _money(v): return f'GHS {v:,}' if isinstance(v, (int, float)) else f'GHS {v}'
+def fee(slug): return (_c().get('fees') or {}).get(slug) or {}
+def cohort(slug): return (_c().get('cohorts') or {}).get(slug) or {}
+def cohort_text(slug):
+    s = cohort(slug).get('start')
+    return s if s else 'Dates to be announced'
+def price(slug):
+    f = fee(slug)
+    if not f.get('youPay'): return ''
+    return _money(f['youPay']) + (f" (${f['youPayUsd']:,})" if f.get('youPayUsd') else '')
+def tuition_fact(slug):
+    p = price(slug)
+    return f'{p} · {pct()}% covered' if p else f'{pct()}% of fees covered'
+def cost_answer(slug):
+    f = fee(slug)
+    if f.get('youPay'):
+        a = f"The fee is {price(slug)}, with {pct()}% of tuition covered."
+        if f.get('deposit') and f.get('monthly') and f.get('months'):
+            a += f" You can pay upfront, or on a payment plan: {_money(f['deposit'])} to start, then {_money(f['monthly'])} a month for {f['months']} months."
+        else: a += ' You can pay upfront or on a payment plan.'
+        if f.get('includes'): a += ' Included: ' + f['includes']
+        return a + ' Fees are shown in Ghana cedis (GHS) and US dollars (USD).'
+    return (f'{pct()}% of tuition fees are covered. Fees are shown in Ghana cedis (GHS) and US dollars (USD), and you can pay upfront or on a payment plan. '
+            'Apply and our admissions team will confirm the exact amount and the next cohort date.')
+def when_note(slug):
+    c = cohort(slug)
+    if c.get('start'):
+        return f"Next cohort starts {c['start']}." + (f" Apply by {c['deadline']}." if c.get('deadline') else '')
+    return ''
+def policy_items():
+    p = _c().get('policies') or {}
+    return [f'**{k}:** {p[key]}' for k, key in (('Certificate', 'certificate'), ('Refunds', 'refund'), ('Attendance', 'attendance')) if p.get(key)]
+
 # ------------------------------------------------------------------ content
-SE = dict(theme='', pill='Intensive bootcamp · 24 hours', h1='Software Engineering (Full-Stack Developer): 24-Hour Sprint', img='assets/people/campus2.jpg',
+SE = dict(theme='', pill='Intensive bootcamp', h1='Software Engineering (Full-Stack Developer)', img='assets/people/campus2.jpg',
     alt='OpenNerd students learning in a live online software engineering class',
-    lede='Graduates build, test, and deploy complete full-stack web applications from scratch in 24 structured content hours, mastering modern frontend interfaces, backend APIs, relational databases, and production deployment for Ghana’s tech ecosystem and remote engineering teams.',
-    facts=[('Duration', '24 content hours · 8 modules (4 phases)'), ('Delivery', '146 bite-sized lessons + 7 hands-on labs'), ('Tuition', '80% fees covered'), ('Next cohort', 'Soon')],
+    lede='Graduates build, test, and deploy complete full-stack web applications from scratch, mastering modern frontend interfaces, backend APIs, relational databases, and production deployment for Ghana’s tech ecosystem and remote engineering teams.',
+    facts=[('Duration', '8 modules · 4 phases'), ('Delivery', '146 bite-sized lessons + 7 hands-on labs'), ('Schedule', 'Online Saturdays & Sundays · 1pm–4pm GMT'), ('Tuition', '[[TUITION]]'), ('Next cohort', '[[COHORT]]')],
     phases=dict(pill='Curriculum', h2="What you'll build, phase by phase", sub='Four milestone-gated phases across 8 modules: web foundations and responsive interfaces first, then interactive JavaScript & React, then backend servers and PostgreSQL, finishing with auth, testing, and a deployed full-stack capstone.', items=[
         ('H1–7', 'Phase 1 · Web Foundations, HTML & CSS', 'Understand the web & build responsive interfaces', [
             '**Module 1: Foundations (Hours 1–3):** Request-response cycle, VS Code & DevTools, terminal navigation (pwd, cd, ls, mkdir, rm), and Git/GitHub version control workflows.',
@@ -62,39 +100,39 @@ SE = dict(theme='', pill='Intensive bootcamp · 24 hours', h1='Software Engineer
         'You want a deployed, tested full-stack capstone project on GitHub to showcase to employers']),
     admission=None)
 
-DM = dict(theme='cp-teal', pill='Intensive bootcamp · 24 hours', h1='Digital Marketing & Creative: 24-Hour Sprint', img='assets/courses/dm-sprint.jpg',
+DM = dict(theme='cp-teal', pill='Intensive bootcamp', h1='Digital Marketing & Creative', img='assets/courses/dm-sprint.jpg',
     alt='OpenNerd students working on laptops in a live digital marketing and SEO workshop',
-    lede='Participants go from zero to a live digital campaign in 24 practical hours, learning essential graphic design, short-form video editing, and paid marketing workflows built for Ghana’s tech builders, founders, freelancers, and beginners who need fast, real-world results.',
-    facts=[('Duration', '24 hours · 4 phases'), ('Delivery', 'Online · live hands-on sprint (or weekend intensive, 4 sessions)'), ('Tuition', '80% fees covered'), ('Next cohort', 'Soon')],
-    phases=dict(pill='Curriculum', h2="What you'll build, phase by phase", sub='Four milestone-gated phases: visual design fundamentals first, then short-form video editing, then AI-assisted copy and live ad campaigns.', items=[
-        ('H1–6', 'Phase 1 · Design & visual foundations', 'Visual fundamentals before AI', 'Core graphic design principles: layout, typography, color contrast, and visual hierarchy using Canva. No AI templates first: you learn how to make scroll-stopping flyers and ad creatives from scratch. **Milestone 1:** complete brand kit and 3 campaign graphics.'),
-        ('H7–12', 'Phase 2 · Video editing & hooks', 'Edit short-form videos that hold attention', 'Hands-on video editing in CapCut: cutting raw footage, crafting 3-second hooks, pacing, clean audio, and dynamic captions for Reels, TikTok, and video ads. **Milestone 2:** a polished 30-second promotional video ad ready for social media.'),
-        ('H13–18', 'Phase 3 · Digital marketing & AI workflows', 'Write copy & launch ads faster with AI', 'AI-assisted ad copywriting, offer framing, Meta Business Suite setup, and audience targeting for Ghanaian and global markets. **Milestone 3:** a live Instagram/Facebook ad campaign configured and published with your own visuals.'),
-        ('H19–24', 'Phase 4 · Analytics, portfolio & capstone', 'Campaign tracking, portfolio & live pitch', 'Reading ad performance metrics (CTR, reach, leads), optimizing budgets, and packaging your work into a client-ready portfolio. A final sprint where you present your complete campaign. **Milestone 4:** graduation, assessed on your live campaign assets.')]),
+    lede='Participants go from zero to a live digital campaign through practical, hands-on training, learning essential graphic design, short-form video editing, and paid marketing workflows built for Ghana’s tech builders, founders, freelancers, and beginners who need fast, real-world results.',
+    facts=[('Duration', '4 phases'), ('Delivery', 'Online · live hands-on sprint'), ('Schedule', 'Online Saturdays & Sundays · 1pm–3pm GMT'), ('Tuition', '[[TUITION]]'), ('Next cohort', '[[COHORT]]')],
+    phases=dict(pill='Curriculum', h2="What you'll build, phase by phase", sub='Four milestone-gated phases: visual design fundamentals first, then short-form video editing, then ad copywriting and live ad campaigns.', items=[
+        ('H1–6', 'Phase 1 · Design & visual foundations', 'Visual fundamentals before AI', 'Core graphic design principles: layout, typography, color contrast, and visual hierarchy. No AI templates first: you learn how to make scroll-stopping flyers and ad creatives from scratch.\n**Milestone 1:** complete brand kit and 3 campaign graphics.'),
+        ('H7–12', 'Phase 2 · Video editing & hooks', 'Edit short-form videos that hold attention', 'Hands-on video editing: cutting raw footage, crafting 3-second hooks, pacing, clean audio, and dynamic captions for Reels, TikTok, and Video ads.\n**Milestone 2:** a polished 30-second promotional video ad ready for social media.'),
+        ('H13–18', 'Phase 3 · Digital marketing & ad campaigns', 'Write copy & launch effective ads', 'Ad copywriting, offer framing, Meta Business Suite setup, TikTok Ads Campaign, and audience targeting for Ghanaian and global markets.\n**Milestone 3:** a live Instagram/Facebook ad campaign configured and published with your own visuals.'),
+        ('H19–24', 'Phase 4 · Analytics, portfolio & capstone', 'Campaign tracking, portfolio & live pitch', 'Reading ad performance metrics (CTR, reach, leads), optimizing budgets, and packaging your work into a client-ready portfolio. A final sprint where you present your complete campaign.\n**Milestone 4:** graduation, assessed on your live campaign assets.')]),
     table=dict(pill='Milestones', h2='Four milestones gate the programme', head=('Milestone', 'When', 'The bar'), rows=[
         ('M1: Brand Kit + Campaign Graphics', 'End of Hour 6', 'Clean layout, typography, and clear visual hierarchy'),
         ('M2: 30-Second Video Ad', 'End of Hour 12', 'Strong 3-second hook, clean cuts, and readable captions'),
         ('M3: Live Ad Campaign Setup', 'End of Hour 18', 'Ad creative, copy, and targeting ready to publish'),
         ('M4: Graduation Capstone', 'End of Hour 24', 'Complete multi-asset campaign presented and reviewed')]),
     outcomes=('Outcomes', 'What graduates can do', [
-        'Take a product or business idea from blank page to a live social media campaign in 24 hours',
-        'Design clean brand kits, social media flyers, and high-converting ad creatives in Canva',
-        'Edit engaging short-form Reels, TikToks, and product promo videos in CapCut',
+        'Take a product or business idea from blank page to a live social media campaign',
+        'Design clean brand kits, social media flyers, and high-converting ad creatives',
+        'Edit engaging short-form Reels, TikToks, and product promo videos',
         'Use AI tools effectively to brainstorm hooks, write ad copy, and speed up content workflows',
         'Set up, target, and launch Meta (Instagram & Facebook) ad campaigns with confidence',
         'Read basic campaign analytics to see what is working and avoid wasted ad spend',
         'Package design, video, and campaign assets into a starter portfolio for freelance clients']),
     who=('Who it’s for', 'This programme is right for you if...', [
-        'You’re a complete beginner who wants practical, job-ready digital skills without months of theory',
+        'You’re a complete beginner who wants practical digital skills without months of theory',
         'You’re a full-stack developer or tech founder who wants to design and market your own apps',
         'You’re a small business owner or freelancer looking to create your own ads and social content',
         'You’re visual and creative and want a fast, structured entry point into digital marketing',
         'You want an intensive, hands-on sprint with real deliverables by the end of the training']),
     admission=None)
 
-KIDS = dict(theme='cp-orange', pill='Ages 8–16 · Live online · Coming soon', h1='OpenNerd Coding - Kids',
-    lede='A live online programme for children aged 8–16. Every Saturday, kids learn to code, explore AI and build real projects, growing into confident creators, problem-solvers and young leaders.',
-    facts=[('Ages', '8–16'), ('Schedule', 'Online Saturday classes · 12noon–3pm GMT'), ('Duration', '1–2 years · annual subscription'), ('Admissions', 'Coming soon · GHS 7,000/year')],
+KIDS = dict(theme='cp-orange', pill='Ages 8–14 · Live online · Coming Soon', h1='OpenNerd Coding - Kids',
+    lede='A live online programme for children aged 8–14. Every Saturday, kids learn to code, explore AI and build real projects, growing into confident creators, problem-solvers and young leaders.',
+    facts=[('Ages', '8–14'), ('Schedule', 'Online Saturdays · 12noon–3pm GMT'), ('Duration', '1–2 years'), ('Admissions', '[[KIDS_ADMISSIONS]]')],
     person=dict(name='A sample learner journey', sub='Meet Efua · an illustrative example', rows=[
         ('user', 'Week 1', 'Joins her first live Saturday class and writes her first lines of code'),
         ('monitor', 'Month 3', 'Builds an interactive story page to show her family'),
@@ -110,11 +148,12 @@ KIDS = dict(theme='cp-orange', pill='Ages 8–16 · Live online · Coming soon',
         ('Join live', 'Log in from home for a live online class, every Saturday from 12noon to 3pm GMT.'),
         ('Build together', 'Learn a new idea, then put it to work straight away in a hands-on project with an instructor guiding.'),
         ('Show what you made', 'Share the finished piece with the class and take home something real to be proud of.')]),
-    works=('For parents', 'What you need to know', ['Ages 8–16, taught live online', 'Classes every Saturday, 12noon–3pm GMT', 'A 1–2 year pathway on an annual subscription', 'GHS 7,000 per year, shown in Ghana cedis', 'Admissions opening soon']),
-    fit=('Is it right for your child?', 'Your child will love it if…', ['They are curious about how apps, games and websites work', 'They enjoy making things and trying new ideas', 'They are between 8 and 16 years old', 'They can join a live online class on Saturdays']),
-    band=('Opening soon', 'Be first in line for OpenNerd Coding - Kids', 'Register your interest today and our admissions team will reach out when classes open.'))
+    works=('For parents', 'What you need to know', ['Ages 8–14, taught live online', 'Classes every Saturday, 12noon–3pm GMT', 'A 1–2 year pathway', 'Join the waitlist to be told when admissions open']),
+    fit=('Is it right for your child?', 'Your child will love it if…', ['They are curious about how apps, games and websites work', 'They enjoy making things and trying new ideas', 'They are between 8 and 14 years old', 'They can join a live online class on Saturdays']),
+    band=('Coming Soon', 'Be first in line for OpenNerd Coding - Kids', 'Join the waitlist and our admissions team will reach out when classes open.'))
 
-def ctas(slug, primary='Register for a course', dark=False, wa=True):
+def ctas(slug, primary=None, dark=False, wa=False):
+    primary = primary or ('Join the waitlist' if slug == 'kids' else 'Apply now')
     return (f'<div class="hero-ctas"><a class="btn btn-primary" href="apply.html?programme={slug}">{primary}</a>'
             + ('<a class="btn btn-outline" href="https://wa.me/0">WhatsApp Us</a>' if wa else '') + '</div>')
 
@@ -123,16 +162,48 @@ def facts(f): return '<div class="cp-facts">' + ''.join(f'<div class="cp-fact"><
 def ul(items, mark=CHECK): return '<ul class="cp-list">' + ''.join(f'<li>{mark}<span>{fmt(i)}</span></li>' for i in items) + '</ul>'
 def center(p, h2, sub=''): return f'<div class="cp-center">{pill(p)}<h2>{esc(h2)}</h2>{f"<p>{esc(sub)}</p>" if sub else ""}</div>'
 
+def resolve(slug, rows):
+    """Fill the [[TUITION]] / [[COHORT]] / [[KIDS_ADMISSIONS]] placeholders in the fact rows from site.config.json."""
+    rep = {'[[TUITION]]': tuition_fact(slug), '[[COHORT]]': cohort_text(slug),
+           '[[KIDS_ADMISSIONS]]': (cohort('kids').get('start') or 'Coming Soon')}
+    return [(a, rep.get(b, b)) for a, b in rows]
+
+def next_note(slug):
+    w = when_note(slug)
+    if w: return f'<p class="cp-next">{esc(w)}</p>'
+    return f'<p class="cp-next">Dates are not set yet. <a href="apply.html?programme={slug}">Get notified when they are announced</a>.</p>'
+
 def hero(slug, d, right):
     return (f'<header class="cp-hero"><div class="wrap"><div class="cp-hero-grid"><div>{pill(d["pill"])}<h1>{esc(d["h1"]).replace("Coding - Kids", '<span class="nw">Coding - Kids</span>')}</h1>'
-            f'<p class="cp-lede">{esc(d["lede"])}</p>{ctas(slug, wa=False)}</div>{right}</div>{facts(d["facts"])}</div></header>')
+            f'<p class="cp-lede">{esc(d["lede"])}</p>{ctas(slug, wa=False)}</div>{right}</div>{facts(resolve(slug, d["facts"]))}{next_note(slug)}</div></header>')
+
+TIMES = {'software-engineering': '1pm to 4pm', 'digital-marketing': '1pm to 3pm'}
+NEED = {
+  'career': ['A laptop. OpenNerd does not provide one.', 'A stable internet connection for live classes.',
+             'Weekends free: live classes run on Saturdays and Sundays, {t} GMT, and every session is recorded.',
+             'Computer literacy and the willingness to practise between classes.', 'A short intake assessment before you start.'],
+  'kids': ['A laptop or computer and a stable internet connection to join the live class.', 'A parent or guardian as the contact for admissions.',
+           'Saturdays free: classes run 12noon to 3pm GMT.']}
+
+def need_section(slug):
+    items = [i.replace('{t}', TIMES.get(slug, '')) for i in NEED['kids' if slug == 'kids' else 'career']] + policy_items()
+    return f'<section class="cp-sec" id="need"><div class="wrap">{center("What you need", "Before you apply")}<div class="safety">{ul(items)}</div></div></section>'
+
+def safety_section():
+    s = _c().get('kidsSafety') or {}
+    rows = [(k, s[key]) for k, key in (('Who teaches', 'instructorVetting'), ('Supervision in online classes', 'supervision'), ('Recordings', 'recordings'),
+                                      ('Children’s data', 'dataHandling'), ('Breaks', 'breaks'), ('Age groups', 'ageGrouping')) if s.get(key)]
+    if rows: body = ul([f'**{k}:** {v}' for k, v in rows])
+    else: body = ('<p>Safeguarding comes first for any programme with children. Ask the admissions team anything about how classes are run and supervised '
+                  'on WhatsApp or by email before you join the waitlist. Read how we handle your family’s details in our <a href="privacy.html">privacy policy</a>.</p>')
+    return f'<section class="cp-sec alt" id="safety"><div class="wrap">{center("Safety & safeguarding", "How we look after children in class")}<div class="safety">{body}</div></div></section>'
 
 def phases(d):
     out = center(d['pill'], d['h2'], d['sub']) + '<div class="cp-phases">'
     for badge, eye, title, text in d['items']:
         soft = badge.endswith('~'); badge = badge.rstrip('~')
         out += (f'<article class="cp-phase"><span class="cp-badge{" soft" if soft else ""}">{esc(badge)}</span><div>{f"<div class=cp-eyebrow>{esc(eye)}</div>" if eye else ""}'
-                f'<h3>{esc(title)}</h3>{ul(text) if isinstance(text, list) else f"<p>{fmt(text)}</p>"}</div></article>')
+                f'<h3>{esc(title)}</h3>{ul(text) if isinstance(text, list) else "".join(f"<p>{fmt(t)}</p>" for t in text.split(chr(10)))}</div></article>')
     out += '</div>'
     return f'<section class="cp-sec"><div class="wrap">{out}</div></section>'
 
@@ -146,44 +217,54 @@ def table(d):
 FAQS = {
   'software-engineering': [
     ('What is the OpenNerd Software Engineering (Full-Stack Developer) programme?',
-     'It is a 24-hour, project-based online bootcamp taught live. Across 8 modules in 4 phases you learn HTML, CSS, JavaScript, React, Node.js, Express and PostgreSQL, and finish with a tested, deployed full-stack capstone project.'),
+     'It is a project-based online bootcamp taught live. Across 8 modules in 4 phases you learn HTML, CSS, JavaScript, React, Node.js, Express and PostgreSQL, and finish with a tested, deployed full-stack capstone project.'),
     ('Do I need experience to join the full-stack developer course?',
      'No. The programme is built for complete beginners. You need computer literacy, willingness to learn, and a pass in the short intake assessment.'),
-    ('When are the classes and how long is the programme?',
-     'The programme is 24 content hours. Live classes run online on Saturdays and Sundays from 7pm to 10pm GMT, so you can train while working or studying. Every session is recorded.'),
+    ('When are the classes?',
+     'Live classes run online on Saturdays and Sundays from 1pm to 4pm GMT, so you can train while working or studying. Every session is recorded.'),
     ('How much does the Software Engineering programme cost?',
-     '80% of tuition fees are covered. Fees are in Ghana cedis (GHS) and you can pay upfront or on a payment plan. Register for a course and our admissions team will confirm the amount and the next cohort date.'),
+     '[[COST:software-engineering]]'),
     ('What will I be able to do after the programme?',
      'You will be able to build responsive interfaces with React, create REST APIs with Node.js and Express, design PostgreSQL databases, add secure sign-in with JWT, write automated tests, and deploy a full-stack application.'),
   ],
   'digital-marketing': [
     ('What is the OpenNerd Digital Marketing & Creative programme?',
-     'It is a 24-hour online sprint in four phases where you learn graphic design in Canva, short-form video editing in CapCut, AI-assisted content creation and Meta (Instagram and Facebook) ad campaigns, and finish with a live campaign and a starter portfolio.'),
+     'It is an online sprint in four phases where you learn graphic design, short-form video editing, ad copywriting, and Meta (Instagram and Facebook) and TikTok ad campaigns, and finish with a live campaign and a starter portfolio.'),
     ('Do I need a marketing or design background?',
      'No. The programme is open to complete beginners, freelancers, small business owners and developers who want to market their own products.'),
-    ('How long is the programme and when are the classes?',
-     'The programme is 24 hours, taught live online. Weekend classes run on Saturdays and Sundays from 7pm to 10pm GMT, and every session is recorded.'),
+    ('When are the classes?',
+     'The programme is taught live online. Weekend classes run on Saturdays and Sundays from 1pm to 3pm GMT, and every session is recorded.'),
     ('How much does the Digital Marketing programme cost?',
-     '80% of tuition fees are covered. Fees are in Ghana cedis (GHS) with upfront and payment-plan options. Register for a course and our admissions team will confirm the amount and the next cohort date.'),
+     '[[COST:digital-marketing]]'),
     ('What will I have at the end of the programme?',
      'You will have a brand kit, social media designs, short promotional videos, a launched ad campaign and a starter portfolio you can show to freelance clients or employers.'),
   ],
   'kids': [
     ('What is OpenNerd Coding - Kids?',
-     'It is a live online coding programme for children aged 8 to 16. Every Saturday, kids learn to code, explore AI safely, create and design, and present their projects to the class.'),
+     'It is a live online coding programme for children aged 8 to 14. Every Saturday, kids learn to code, explore AI safely, create and design, and present their projects to the class.'),
     ('What ages is the kids coding programme for?',
-     'It is for children and teenagers aged 8 to 16. No previous coding experience is needed, only curiosity and a device to join the live class.'),
+     'It is for children and teenagers aged 8 to 14. No previous coding experience is needed, only curiosity and a device to join the live class.'),
     ('When are the kids classes?',
      'Classes are live online every Saturday from 12noon to 3pm GMT. The programme is a 1 to 2 year pathway.'),
     ('How much does OpenNerd Coding - Kids cost?',
-     'The annual subscription is GHS 7,000 per year, charged in Ghana cedis.'),
+     'Fees for OpenNerd Coding - Kids have not been announced yet. Join the waitlist and our admissions team will send the details when admissions open.'),
     ('When does OpenNerd Coding - Kids start?',
-     'Admissions are opening soon. Register your interest and our admissions team will contact you when classes open.'),
+     '[[WHEN:kids]]'),
   ],
 }
 
+def faq(slug):
+    """FAQ entries for a course with fees and dates filled in from site.config.json."""
+    out = []
+    for q, a in FAQS.get(slug, []):
+        if a.startswith('[[COST:'): a = cost_answer(a[7:-2])
+        elif a.startswith('[[WHEN:'):
+            w = when_note(a[7:-2]); a = (w + ' Join the waitlist and our admissions team will contact you with the details.') if w else 'Admissions dates have not been announced yet. Join the waitlist and our admissions team will contact you when classes open.'
+        out.append((q, a))
+    return out
+
 def faq_section(slug):
-    qa = FAQS.get(slug)
+    qa = faq(slug)
     if not qa: return ''
     items = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in qa)
     return (f'<section class="cp-sec alt" id="faq"><div class="wrap">{center("FAQ", "Common questions")}'
@@ -202,7 +283,7 @@ def render_standard(slug, d):
     shaded = not d.get('table')                       # no table section -> shade the next block to keep the rhythm
     out += two(d['outcomes'], d['who'], slug, ctas_right=True, shade=shaded)
     if d['admission']: out += two(d['admission'][0], d['admission'][1], slug, alt=True, shade=not shaded)
-    return out + faq_section(slug)
+    return out + need_section(slug) + faq_section(slug)
 
 def render_kids(slug, d):
     p = d['person']
@@ -219,12 +300,23 @@ def render_kids(slug, d):
             + f'<section class="cp-sec alt"><div class="wrap">{center(st["pill"], st["h2"])}<ol class="cp-steps">{steps}</ol></div></section>'
             + f'<section class="cp-sec"><div class="wrap"><div class="cp-two"><div>{pill(w[0])}<h3>{esc(w[1])}</h3>{ul(w[2])}</div>'
             f'<div>{pill("Good fit")}<h3>{esc(f[1])}</h3>{ul(f[2])}</div></div></div></section>'
-            + faq_section(slug)
+            + safety_section() + need_section(slug) + faq_section(slug)
             + f'<section class="cp-sec"><div class="wrap"><div class="cp-band">{pill(bd[0], "on-dark")}<h2>{esc(bd[1])}</h2><p>{esc(bd[2])}</p>{ctas(slug)}</div></div></section>')
+
+RELATED = {'software-engineering': ('digital-marketing', 'Digital Marketing & Creative', 'Design, video editing and live Meta and TikTok ad campaigns.'),
+           'digital-marketing': ('software-engineering', 'Software Engineering (Full-Stack Developer)', 'HTML, CSS, JavaScript, React, Node, Express and PostgreSQL.'),
+           'kids': ('software-engineering', 'Software Engineering (Full-Stack Developer)', 'For teenagers and adults ready for a career programme.')}
+def related_section(slug):
+    r = RELATED.get(slug)
+    if not r: return ''
+    s, title, blurb = r
+    return (f'<section class="cp-sec"><div class="wrap"><div class="cp-center"><h2>Explore another programme</h2></div>'
+            f'<p style="text-align:center"><a href="{s}.html"><b>{esc(title)}</b></a>: {esc(blurb)} '
+            f'<a href="index.html#courses">See all programmes</a> or <a href="hire.html">hire an OpenNerd graduate</a>.</p></div></section>')
 
 def render(slug, ctx):
     body = {'software-engineering': lambda: render_standard(slug, SE),
             'digital-marketing': lambda: render_standard(slug, DM),
             'kids': lambda: render_kids(slug, KIDS)}[slug]()
     theme = {'software-engineering': SE, 'digital-marketing': DM, 'kids': KIDS}.get(slug, {}).get('theme', '')
-    return f'<main id="main" class="cp {theme}">{body}</main>'
+    return f'<main id="main" class="cp {theme}">{body}{related_section(slug)}</main>'

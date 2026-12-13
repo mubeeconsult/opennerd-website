@@ -7,14 +7,16 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="apply">
-<header class="apply-top"><a href="index.html"><img src="assets/logo.png" alt="OpenNerd"></a></header>
+<header class="apply-top"><a href="index.html"><img src="assets/logo.png" alt="OpenNerd"></a>
+  <nav class="apply-nav"><a href="index.html">Home</a><a href="index.html#courses">Courses</a><a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></nav></header>
 <main class="apply-main">
   <h1>Apply to OpenNerd</h1>
-  <p class="sub">Tell us how to reach you and we'll follow up.</p>
+  <p class="sub" id="apply-sub">Tell us how to reach you. Our admissions team will WhatsApp you to book a short intake assessment.</p>
   <div class="apply-card">
+    <noscript><p><b>This form needs JavaScript.</b> Please turn it on, or contact admissions directly: <a href="mailto:enquiries@opennerd.org">enquiries@opennerd.org</a> or <a href="https://wa.me/233244152039">WhatsApp +233 244 152 039</a>.</p></noscript>
     <form id="apply-form" novalidate>
       <div class="row">
-        <div class="field"><label for="first" class="req">First Name</label><input id="first" required name="first" type="text" placeholder="Kofi" autocomplete="given-name"><div class="err" aria-live="polite"></div></div>
+        <div class="field"><label for="first" class="req" id="first-label">First Name</label><input id="first" required name="first" type="text" placeholder="Kofi" autocomplete="given-name"><div class="err" aria-live="polite"></div></div>
         <div class="field"><label for="last" class="req">Last Name</label><input id="last" required name="last" type="text" placeholder="Mensah" autocomplete="family-name"><div class="err" aria-live="polite"></div></div>
       </div>
       <div class="field"><label for="email" class="req">Email</label><input id="email" required name="email" type="email" placeholder="kofi@example.com" autocomplete="email"><div class="err" aria-live="polite"></div></div>
@@ -34,24 +36,32 @@
         <select id="programme" name="programme" class="prog" required>
           <option value="">Select a programme</option>
           <option>Software Engineering (Full-Stack Developer)</option>
-          <option>Digital Marketing &amp; Creative (24-Hour Sprint)</option>
-          <option>OpenNerd Coding - Kids</option>
+          <option>Digital Marketing &amp; Creative</option>
+          <option value="OpenNerd Coding - Kids">OpenNerd Coding - Kids (Coming Soon)</option>
         </select><div class="err" aria-live="polite"></div>
+      </div>
+      <div id="kids-fields" hidden>
+        <p class="kids-note">OpenNerd Coding - Kids is for ages 8–14. Please enter a parent or guardian as the contact, and tell us about the child.</p>
+        <div class="row">
+          <div class="field"><label for="child-first" class="req">Child's first name</label><input id="child-first" name="child_first" type="text" autocomplete="off" aria-describedby="child-first-err"><div class="err" id="child-first-err" aria-live="polite"></div></div>
+          <div class="field"><label for="child-age" class="req">Child's age</label><input id="child-age" name="child_age" type="text" inputmode="numeric" placeholder="8–14" autocomplete="off" aria-describedby="child-age-err"><div class="err" id="child-age-err" aria-live="polite"></div></div>
+        </div>
       </div>
       <div class="field"><label for="source">How did you hear about us?</label><input id="source" name="source" type="text" placeholder="e.g. facebook, a friend"></div>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button class="submit" type="submit">Submit inquiry</button>
+      <p class="next-steps" id="next-steps">What happens next: we'll WhatsApp you[[ADMISSIONS_WITHIN]] to book your short intake assessment. We only use your details for admissions. <a href="privacy.html">Privacy policy</a></p>
+      <button class="submit" type="submit">Submit Application</button>
       <p class="form-err" id="form-err" role="alert" hidden></p>
     </form>
   </div>
   <section class="apply-success" id="apply-success" tabindex="-1" aria-live="polite" hidden>
     <div class="ok-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.4 2.6 2.6L16 9.6"/></svg></div>
     <h2 id="ok-title">Thanks, we've got it</h2>
-    <p id="ok-msg">Our admissions team will reach out shortly on the number you provided.</p>
-    <button class="btn btn-outline" id="ok-again" type="button">Submit another inquiry</button>
+    <p id="ok-msg">Our admissions team will message you on the number you provided to book your short intake assessment.</p>
+    <button class="btn btn-outline" id="ok-again" type="button">Submit another application</button>
   </section>
 </main>
-<footer class="apply-foot">Powered by OpenNerd</footer>
+<footer class="apply-foot">Powered by OpenNerd · <a href="privacy.html">Privacy policy</a></footer>
 <script src="apply.js"></script>
 </body>
 </html>

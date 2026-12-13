@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent; DIST = ROOT / 'dist'
-C = json.load(open(ROOT / 'site.config.json'))
+C = json.load(open(ROOT / 'site.config.json', encoding='utf-8'))
 os.chdir(DIST)
 FAIL, WARN = [], []
 fail = lambda m: FAIL.append(m); warn = lambda m: WARN.append(m)
@@ -16,6 +16,9 @@ if not pages: sys.exit('No pages in dist/. Run: python3 tools/seo.py')
 ids = {f: [e['id'] for e in s.find_all(id=True)] for f, s in pages.items()}
 RE_EXT = re.compile(r'^(https?:|mailto:|tel:|data:|sms:)')
 SKIP_PAGES_FOR_INDEX = {'404.html', 'apply.html'}
+CT = C.get('content') or {}
+PCT = CT.get('scholarshipPercent', 80)
+APPLY_LABELS = ('Apply now', 'Join the waitlist')
 
 # ---- 1. files, anchors, ids ----
 for f, s in pages.items():
@@ -47,12 +50,23 @@ for f, s in pages.items():
     for a, b in zip(hs, hs[1:]):
         if b - a > 1: fail(f'{f}: heading level jumps h{a} -> h{b}')
     txt = ' '.join(BeautifulSoup(str(s), 'html.parser').stripped_strings)
-    for bad in [r'\{[a-z_]+\}', r'\bundefined\b', r'\bNone\b', r'TODO', r'Lorem', r'Request a call', r'6 weeks', r'Hire a Grad\b(?!uate)']:
+    for bad in [r'\{[a-z_]+\}', r'\bundefined\b', r'\bNone\b', r'TODO', r'Lorem', r'Request a call', r'6 weeks', r'Hire a Grad\b(?!uate)', r'Register for a course', r'\[\[', r'Admissions Start Soon', r'\bleading\b', r'\bpremier\b', r'job-ready in 24']:
         if re.search(bad, txt): fail(f'{f}: leftover text matching /{bad}/')
+
+# ---- 1b. broken characters, one scholarship figure, no dead links ----
+for f in pages:
+    raw = open(f, encoding='utf8').read()
+    if '\u00a0' in raw or '\u00c2' in raw: fail(f'{f}: contains a non-breaking space or a stray "Â" (text-encoding problem)')
+    txt = ' '.join(pages[f].stripped_strings)
+    for m in re.finditer(r'(\d{2,3})%\s+(?:of\s+)?(?:your\s+)?(?:tuition|fees)', txt):
+        if int(m.group(1)) != PCT: fail(f'{f}: mentions {m.group(1)}% but the scholarship in site.config.json is {PCT}%')
+    for a in pages[f].find_all('a', href=True):
+        if a['href'] == '#' : fail(f'{f}: link that goes nowhere (href="#"): {a.get_text(strip=True)[:30] or a.get("aria-label")}')
+    if f not in ('apply.html',) and 'Apply now' not in txt and 'Join the waitlist' not in txt and f not in ('privacy.html',): warn(f'{f}: no Apply button')
 
 # ---- 2. SEO ----
 titles, descs = {}, {}
-rb_txt = Path('robots.txt').read_text() if Path('robots.txt').exists() else ''
+rb_txt = Path('robots.txt').read_text(encoding='utf-8') if Path('robots.txt').exists() else ''
 site_blocked = re.search(r'^Disallow:\s*/\s*$', rb_txt, re.M) is not None
 for f, s in pages.items():
     ti = (s.title.string or '').strip(); d = (s.find('meta', attrs={'name': 'description'}) or {}).get('content', '')
@@ -71,7 +85,7 @@ for f, s in pages.items():
 for k, v in {**titles, **descs}.items():
     if k and len(v) > 1 and not set(v) <= SKIP_PAGES_FOR_INDEX: fail(f'duplicate title/description on {v}: {k[:60]}')
 if Path('sitemap.xml').exists():
-    locs = re.findall(r'<loc>([^<]*)</loc>', Path('sitemap.xml').read_text())
+    locs = re.findall(r'<loc>([^<]*)</loc>', Path('sitemap.xml').read_text(encoding='utf-8'))
     listed = {urlparse(u).path.strip('/') or 'index.html' for u in locs}
     for p in listed:
         if not Path(p).exists(): fail(f'sitemap lists a page that does not exist: {p}')
@@ -83,6 +97,8 @@ else: fail('sitemap.xml missing')
 # ---- 3. contact details and outside links must match site.config.json ----
 phones = {C['phone']} | ({C['phone2']} if C.get('phone2') else set())
 allowed_hosts = {urlparse(C.get('registerUrl', '')).netloc, 'wa.me'} | {urlparse(u).netloc for u in (C.get('social') or {}).values() if u}
+_extra = [(CT.get('orientation') or {}).get('joinLink')] + [s.get('link') for s in (CT.get('stories') or [])]
+allowed_hosts |= {urlparse(u).netloc for u in _extra if u}
 for f, s in pages.items():
     for a in s.find_all('a', href=True):
         h = a['href']
@@ -92,11 +108,12 @@ for f, s in pages.items():
         if h.startswith('http') and urlparse(h).netloc not in allowed_hosts: fail(f'{f}: outside link not in the config: {h}')
     if C.get('registerUrl'):
         for a in s.find_all('a'):
-            if a.get_text(strip=True) != 'Register for a course': continue
+            if a.get_text(strip=True) not in APPLY_LABELS or a.find_parent('footer'): continue
             ok = a.get('href', '').split('?')[0] == 'apply.html' if C['registerUrl'] == 'apply.html' else a.get('href') == C['registerUrl']
-            if not ok: fail(f'{f}: a "Register for a course" button does not go to registerUrl')
+            if not ok: fail(f'{f}: an "{a.get_text(strip=True)}" button does not go to registerUrl')
+            if a.get('target') == '_blank': fail(f'{f}: an Apply button opens a new tab (it should open in the same tab)')
 unset = sorted(k for k, v in (C.get('social') or {}).items() if not v)
-if unset: warn('social links not set in site.config.json (logos link to "#"): ' + ', '.join(unset))
+if unset: warn('social accounts not set in site.config.json (their icons are left out of the site): ' + ', '.join(unset))
 if not C.get('registerUrl'): warn('registerUrl is empty')
 if not C.get('submitUrl'): fail('submitUrl is empty: the apply form has nowhere to send enquiries (see backend/server/SETUP.md)')
 
@@ -113,15 +130,30 @@ for f, s in pages.items():
         if ' / ' in a.get_text() : fail(f'{f}: one tel: link covers two numbers (only the first would dial)')
     if s.select_one('footer:not(.apply-foot)'):
         names = [a.get_text(strip=True) for a in s.select('footer a')]
-        miss = [n for n in ('LinkedIn', 'Instagram', 'Facebook', 'X', 'YouTube', 'TikTok') if n not in names]
+        want = [n for k, n in (('linkedin', 'LinkedIn'), ('instagram', 'Instagram'), ('facebook', 'Facebook'), ('x', 'X'), ('youtube', 'YouTube'), ('tiktok', 'TikTok')) if (C.get('social') or {}).get(k)]
+        miss = [n for n in want if n not in names]
         if miss: fail(f'{f}: footer is missing social links: {miss}')
-js = ' '.join(Path(p).read_text() for p in glob.glob('apply.*.js'))
+js = ' '.join(Path(p).read_text(encoding='utf-8') for p in glob.glob('apply.*.js'))
 if js and 'wa.me' in js: fail('apply form still contains a WhatsApp fallback: enquiries must go to the backend only')
 if Path('assets/og-image.jpg').exists():
     from PIL import Image
     if Image.open('assets/og-image.jpg').size != (1200, 630): fail('og-image.jpg must be 1200x630')
 else: fail('assets/og-image.jpg is missing')
-if any('.yt{' in Path(p).read_text() for p in glob.glob('styles.*.css')): warn('unused YouTube styles are still in the CSS')
+if any('.yt{' in Path(p).read_text(encoding='utf-8') for p in glob.glob('styles.*.css')): warn('unused YouTube styles are still in the CSS')
+
+# ---- 4c. facts the site cannot invent: listed so nothing is forgotten before launch ----
+_fees = CT.get('fees') or {}
+for k in ('software-engineering', 'digital-marketing'):
+    if not (_fees.get(k) or {}).get('youPay'): warn(f'content.fees.{k}: the fee is empty, so the site publishes no amount')
+    if not ((CT.get('cohorts') or {}).get(k) or {}).get('start'): warn(f'content.cohorts.{k}.start is empty (pages say "Dates to be announced")')
+if not (CT.get('orientation') or {}).get('date'): warn('content.orientation.date is empty (orientation block says "not set yet")')
+if not (CT.get('demoDay') or {}).get('date'): warn('content.demoDay.date is empty')
+if not CT.get('team'): warn('content.team is empty: the About page shows no people')
+if not CT.get('stories'): warn('content.stories is empty: no graduate stories or capstone projects are shown')
+if not (CT.get('about') or {}).get('registration'): warn('content.about.registration is empty')
+for k in ('certificate', 'refund', 'attendance'):
+    if not (CT.get('policies') or {}).get(k): warn(f'content.policies.{k} is empty (nothing is shown)')
+if not any((CT.get('kidsSafety') or {}).values()): warn('content.kidsSafety is empty: the Kids page only invites parents to ask')
 
 # ---- 5. weight budget ----
 for f in pages:
@@ -143,20 +175,20 @@ for f in sorted(glob.glob(str(ROOT / 'dist' / '*.html'))):
         ids = {n['@id'] for n in graph if '@id' in n}
         for ref in re.findall(r'"@id": "([^"]+)"', json.dumps(graph)):
             if ref not in ids and not ref.endswith('#course'): fail(f'{name}: structured data points to {ref}, which is not defined on the page')
-        page = next((n for n in graph if n['@type'] == 'WebPage'), None)
+        page = next((n for n in graph if 'WebPage' in (n['@type'] if isinstance(n['@type'], list) else [n['@type']])), None)
         if not page or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(page.get('dateModified', ''))): fail(f'{name}: WebPage schema has no valid dateModified')
         faq = next((n for n in graph if n['@type'] == 'FAQPage'), None)
         visible = len(s.select('.faq-wrap details'))
         if faq and len(faq['mainEntity']) != visible: fail(f'{name}: FAQ schema has {len(faq["mainEntity"])} questions but the page shows {visible}')
-        if name.endswith('.html') and name not in ('index.html', 'hire.html', 'apply.html', '404.html') and not faq: warn(f'{name}: no FAQ section (course pages answer more AI-search questions with one)')
+        if name.endswith('.html') and name not in ('index.html', 'hire.html', 'apply.html', '404.html', 'about.html', 'privacy.html') and not faq: warn(f'{name}: no FAQ section (course pages answer more AI-search questions with one)')
     if indexable and not s.find('link', attrs={'hreflang': 'en-GH'}): fail(f'{name}: indexable page has no hreflang')
 for need in ('llms.txt', 'llms-full.txt', 'sitemap.xml', 'robots.txt'):
     if not (ROOT / 'dist' / need).exists(): fail(f'dist/{need} is missing (run tools/seo.py)')
-hd = (ROOT / 'dist' / '_headers').read_text() if (ROOT / 'dist' / '_headers').exists() else ''
+hd = (ROOT / 'dist' / '_headers').read_text(encoding='utf-8') if (ROOT / 'dist' / '_headers').exists() else ''
 if 'Content-Security-Policy' not in hd: fail('dist/_headers has no Content-Security-Policy (run tools/seo.py)')
 if C.get('launch') and 'Strict-Transport-Security' not in hd: fail('dist/_headers has no Strict-Transport-Security at launch')
 if C.get('launch'):
-    rb = (ROOT / 'dist' / 'robots.txt').read_text()
+    rb = (ROOT / 'dist' / 'robots.txt').read_text(encoding='utf-8')
     if 'Sitemap:' not in rb: fail('robots.txt has no Sitemap line')
     if 'OAI-SearchBot' not in rb: fail('robots.txt does not mention the AI search crawlers')
 

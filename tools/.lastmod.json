@@ -1,30 +1,38 @@
 {
  "404.html": {
-  "date": "2026-11-28",
-  "sig": "f8281a9b65de7151f3222bcf3794edad4a07c6ed"
+  "date": "2026-12-13",
+  "sig": "e838389954f12fdd66dac80892506d0a690ce481"
+ },
+ "about.html": {
+  "date": "2026-12-13",
+  "sig": "b357b7c9ea9d0d527e53977a7a1d42edef95980f"
  },
  "apply.html": {
-  "date": "2026-11-28",
-  "sig": "0ea32c453039ddb311fcbc87d60f3f3eddf83313"
+  "date": "2026-12-13",
+  "sig": "3f3ec97aad217591651f06eaac9c22ad9a6ad0ab"
  },
  "digital-marketing.html": {
-  "date": "2026-11-28",
-  "sig": "a124246bd29141bda3e7288555726347e654bed8"
+  "date": "2026-12-13",
+  "sig": "73a4d8d5055c426fcfab8e5d8375b617fac9db54"
  },
  "hire.html": {
-  "date": "2026-11-28",
-  "sig": "e188a5452e2735c0ce3d9df7e614c44f78339348"
+  "date": "2026-12-13",
+  "sig": "a6ec300d254acd97c4fbc475a306a4729b22532d"
  },
  "index.html": {
-  "date": "2026-11-28",
-  "sig": "3fd13667526a0826b28875599b354a0e8994b24d"
+  "date": "2026-12-13",
+  "sig": "b07e384cd2b643230a9b4d5866f17c5587379507"
  },
  "kids.html": {
-  "date": "2026-11-28",
-  "sig": "cc2af190e8bd479a820096cfa762bbadfad13640"
+  "date": "2026-12-13",
+  "sig": "4e17715f23ddec189cb4164fbd7aacf1559088c5"
+ },
+ "privacy.html": {
+  "date": "2026-12-13",
+  "sig": "6bf509437e9d4ea12ce8beefde1059eeb0536773"
  },
  "software-engineering.html": {
-  "date": "2026-11-28",
-  "sig": "c5e795fc15d7b25262fb91742ed96ab97655fcab"
+  "date": "2026-12-13",
+  "sig": "7b578f0e1f1b62ca639fb28c2f5093281892463c"
  }
 }

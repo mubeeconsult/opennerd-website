@@ -22,7 +22,9 @@ before(async () => {
   fs.writeFileSync(path.join(staticDir, '404.html'), '<!doctype html><title>Missing</title>');
   fs.writeFileSync(path.join(staticDir, 'apply.html'), '<!doctype html><title>Apply</title>');
   fs.writeFileSync(path.join(staticDir, '_headers'), '/*.html\n  Cache-Control: x\n/*\n  X-Test-Header: yes\n  X-Frame-Options: SAMEORIGIN\n');
-  child = spawn(process.execPath, [path.join(__dirname, 'server.js')], { env: { ...process.env, PORT, DATA_DIR: dataDir, STATIC_DIR: staticDir, ADMIN_TOKEN: TOKEN, TRUST_PROXY: '', RATE_LIMIT_MAX: '1000' }, stdio: 'ignore' });
+  child = spawn(process.execPath, [path.join(__dirname, 'server.js')], { env: { ...process.env, PORT, DATA_DIR: dataDir, STATIC_DIR: staticDir, ADMIN_TOKEN: TOKEN, TRUST_PROXY: '', RATE_LIMIT_MAX: '1000',
+    // The abuse limits have their own tests (guards.test.js). These tests reuse one address and a reserved domain, so switch the limits off here.
+    EMAIL_DNS_CHECK: 'off', POW: 'off', GLOBAL_PER_MINUTE_MAX: '100000', GLOBAL_PER_HOUR_MAX: '100000', DOMAIN_HOURLY_MAX: '100000', IP_HOURLY_MAX: '100000', USER_HOURLY_MAX: '100000', DAILY_ENQUIRY_MAX: '100000', DAILY_OUTBOUND_MAX: '100000' }, stdio: 'ignore' });
   for (let i = 0; i < 50; i++) { try { if ((await fetch(`${BASE}/api/health`)).ok) return; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 100)); }
   throw new Error('server did not start');
 });
@@ -40,6 +42,18 @@ test('missing or bad fields are rejected', async () => {
   for (const [field, bad] of [['first', ''], ['last', ''], ['email', 'nope'], ['phone', '12'], ['programme', '']]) {
     const r = await post({ ...good, [field]: bad }); assert.equal(r.status, 400, field);
   }
+});
+
+test('Kids enquiries need the child\'s first name and age, and store them', async () => {
+  const kids = { ...good, programme: 'OpenNerd Coding - Kids' };
+  assert.equal((await post(kids)).status, 400);
+  assert.equal((await post({ ...kids, child_first: 'Efua' })).status, 400);
+  assert.equal((await post({ ...kids, child_first: 'Efua', child_age: '10' })).status, 200);
+  const saved = JSON.parse(fs.readFileSync(path.join(dataDir, 'enquiries.jsonl'), 'utf8').trim().split('\n').pop());
+  assert.equal(saved.childFirst, 'Efua'); assert.equal(saved.childAge, '10');
+  // the Kids programme is for ages 8-14: anything else is rejected, the limits themselves are accepted
+  for (const age of ['3', '7', '15', '99']) assert.equal((await post({ ...kids, email: `age${age}@example.com`, child_first: 'Efua', child_age: age })).status, 400, `age ${age} should be rejected`);
+  for (const age of ['8', '14']) assert.equal((await post({ ...kids, email: `age${age}@example.com`, child_first: 'Efua', child_age: age })).status, 200, `age ${age} should be accepted`);
 });
 
 test('WhatsApp number is required when it is not the same as the phone', async () => {
